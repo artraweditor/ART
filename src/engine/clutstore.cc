@@ -310,6 +310,27 @@ void art::engine::HaldCLUT::getRGB(float strength, std::size_t line_size,
     }
 }
 
+bool art::engine::CLUTStore::getMetadata(const Glib::ustring &filename,
+                                         CLUTMetadata &out)
+{
+    out = CLUTMetadata();
+#ifdef ART_USE_CTL
+    if (getFileExtension(filename) == "ctl") {
+        return CTLStore::getMetadata(filename, out);
+    }
+#endif // ART_USE_CTL
+#ifdef ART_USE_OCIO
+    if (getFileExtension(filename) == "json") {
+        ExternalLUT3D extlut(filename);
+        if (extlut.ok()) {
+            out = extlut.get_metadata();
+        }
+        return !out.empty();
+    }
+#endif // ART_USE_OCIO
+    return false;
+}
+
 art::engine::CLUTStore::CLUTName
 art::engine::CLUTStore::getClutDisplayName(const Glib::ustring &filename)
 {

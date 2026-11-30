@@ -8,6 +8,11 @@ ABOUT_TAB_LICENSE;License
 ABOUT_TAB_RELEASENOTES;Release Notes
 ABOUT_TAB_SPLASH;Splash
 ADJUSTER_RESET_TO_DEFAULT;<b>Click</b> - reset to default value.\n<b>%mouse_primary%</b>+<b>click</b> - reset to last saved value.
+CTLSCRIPT_INFO_AUTHOR;Author
+CTLSCRIPT_INFO_DESCRIPTION;Description
+CTLSCRIPT_INFO_LICENSE;License
+CTLSCRIPT_INFO_NA;N/A
+CTLSCRIPT_INFO_TOOLTIP;Show information about the script
 CTL_SIGMOID;Sigmoid tone mapper
 CTL_SIGMOID_BASE_PRIMARIES;Base primaries
 CTL_SIGMOID_INSET;Attenuation

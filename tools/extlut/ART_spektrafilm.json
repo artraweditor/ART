@@ -9,6 +9,9 @@
 //
 // 
 {"ART-lut3d" : {
+    "description" : "Film emulation via spektrafilm: spectral simulation of the film pipeline (negative and print stocks). Requires spektrafilm (or its Rust port, spektrafilm-rs) to be available to the script.",
+    "author" : "Alberto Griggio (ART integration); spektrafilm by Andrea Volpato",
+    "license" : "GPL-3.0-or-later (ART integration); spektrafilm and spektrafilm-rs are licensed under GPL-3.0",
     "command" : "python3 spektrafilm_mklut.py --server",
     "server" : true,
     "params" : [

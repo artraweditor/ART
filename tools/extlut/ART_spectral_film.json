@@ -15,6 +15,9 @@
 //    opencv-python
 // 
 {"ART-lut3d" : {
+    "description" : "Film emulation via Spectral Film LUT (spectral_film_lut): spectral simulation of film stocks, with exposure, white balance and tint controls. Requires spectral_film_lut to be installed in the Python interpreter used by the command.",
+    "author" : "Alberto Griggio (ART integration); Spectral Film LUT by Jan Lohse",
+    "license" : "GPL-3.0-or-later (ART integration); Spectral Film LUT is licensed under the MIT license",
     "command" : "python3 spectral_film_mklut.py --server",
     "server" : true,
     "params" : [

@@ -470,6 +470,22 @@ bool ExternalLUT3D::init(const Glib::ustring &filename)
         }
     }
 
+    const std::pair<const char *, Glib::ustring *> meta[] = {
+        {"description", &metadata_.description},
+        {"author", &metadata_.author},
+        {"license", &metadata_.license}};
+    for (auto &m : meta) {
+        cJSON *v = cJSON_GetObjectItem(root, m.first);
+        if (v) {
+            if (!cJSON_IsString(v)) {
+                return with_error_msg(
+                    filename, std::string("invalid \"") + m.first +
+                                  "\" entry");
+            }
+            *m.second = cJSON_GetStringValue(v);
+        }
+    }
+
     cJSON *is_server = cJSON_GetObjectItem(root, "server");
     if (is_server) {
         if (!cJSON_IsBool(is_server)) {

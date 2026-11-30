@@ -40,6 +40,7 @@ public:
     OCIO::ConstCPUProcessorRcPtr get_processor() const { return proc_; }
     bool ok() const { return ok_; }
     Glib::ustring get_display_name() const { return gui_name_; }
+    const CLUTMetadata &get_metadata() const { return metadata_; }
 
     static void clear_cache();
     static void trim_cache();
@@ -77,6 +78,7 @@ private:
     Glib::ustring workdir_;
     std::vector<Glib::ustring> argv_;
     Glib::ustring gui_name_;
+    CLUTMetadata metadata_;
 };
 
 }} // namespace art::engine

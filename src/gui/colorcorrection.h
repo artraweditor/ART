@@ -107,6 +107,7 @@ private:
     void hslWheelChanged(int c);
     void lutChanged();
     void lutParamsChanged();
+    void updateInfo();
 
     art::engine::ProcEvent EvEnabled;
     art::engine::ProcEvent EvColorWheel;
@@ -163,6 +164,7 @@ private:
     Gtk::Frame *satframe;
     MyFileChooserButton *lut_filename;
     CLUTParamsPanel *lut_params;
+    CTLInfoButton *info_button;
     Gtk::HBox *lut_filename_box;
 
     Adjuster *slope;

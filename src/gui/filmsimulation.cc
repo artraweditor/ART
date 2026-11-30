@@ -105,7 +105,11 @@ FilmSimulation::FilmSimulation()
 
     m_clutComboBoxConn = m_clutComboBox->signal_changed().connect(
         sigc::mem_fun(*this, &FilmSimulation::onClutSelected));
-    pack_start(*m_clutComboBox);
+    Gtk::HBox *combo_box = Gtk::manage(new Gtk::HBox());
+    combo_box->pack_start(*m_clutComboBox, Gtk::PACK_EXPAND_WIDGET);
+    info_button_ = Gtk::manage(new CTLInfoButton());
+    combo_box->pack_start(*info_button_, Gtk::PACK_SHRINK, 2);
+    pack_start(*combo_box);
 
     lut_params_ = Gtk::manage(new CLUTParamsPanel());
     lut_params_->setEditIDBase(art::utils::ctlEditBase(false));
@@ -146,6 +150,7 @@ void FilmSimulation::onClutSelected()
     lut_params_->setParams(
         art::engine::CLUTApplication::get_param_descriptors(info.first));
     lut_params_->setValue({});
+    info_button_->setScript(info.first);
 
     if (listener && getEnabled()) {
         listener->panelChanged(EvFilmSimulationFilename, info.second);
@@ -219,6 +224,7 @@ void FilmSimulation::read(const art::engine::procparams::ProcParams *pp)
     lut_params_->setParams(
         art::engine::CLUTApplication::get_param_descriptors(fname));
     lut_params_->setValue(pp->filmSimulation.lut_params);
+    info_button_->setScript(fname);
 
     updateDisable(false);
     enableListener();

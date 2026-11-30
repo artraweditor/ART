@@ -40,6 +40,19 @@ enum class CLUTParamType {
     PT_HUESAT
 };
 
+/// Descriptive metadata of a CTL script or external 3dLUT (@ART-description,
+/// @ART-author, @ART-license in a script; "description", "author", "license"
+/// in the JSON of an external 3dLUT). Fields that are not present are empty
+struct CLUTMetadata {
+    Glib::ustring description;
+    Glib::ustring author;
+    Glib::ustring license;
+    bool empty() const
+    {
+        return description.empty() && author.empty() && license.empty();
+    }
+};
+
 struct CLUTParamDescriptor {
     std::string name;
     CLUTParamType type;

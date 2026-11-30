@@ -34,6 +34,7 @@
 #include "utils.h"
 
 #include <algorithm>
+#include <cstring>
 #include <fstream>
 #include <giomm.h>
 #include <iostream>
@@ -963,6 +964,52 @@ bool CTLStore::getDisplayName(const Glib::ustring &filename,
         }
     }
     return false;
+}
+
+bool CTLStore::getMetadata(const Glib::ustring &filename, CLUTMetadata &out)
+{
+    out = CLUTMetadata();
+    if (!Glib::file_test(filename, Glib::FILE_TEST_EXISTS)) {
+        return false;
+    }
+    auto fn = Glib::filename_from_utf8(filename);
+    std::ifstream src(fn.c_str());
+    std::string line;
+    struct Tag {
+        const char *name;
+        Glib::ustring *dest;
+    };
+    const Tag tags[] = {{"@ART-description:", &out.description},
+                        {"@ART-author:", &out.author},
+                        {"@ART-license:", &out.license}};
+    while (src && std::getline(src, line)) {
+        size_t s = 0;
+        while (s < line.size() && std::isspace((unsigned char)line[s])) {
+            ++s;
+        }
+        if (s + 1 < line.size() && line[s] == '/' && line[s + 1] == '/') {
+            s += 2;
+        } else {
+            continue;
+        }
+        while (s < line.size() && std::isspace((unsigned char)line[s])) {
+            ++s;
+        }
+        for (auto &t : tags) {
+            size_t n = std::strlen(t.name);
+            if (line.compare(s, n, t.name) == 0) {
+                cJSON *root = cJSON_Parse(line.c_str() + s + n);
+                if (root) {
+                    if (cJSON_IsString(root)) {
+                        *t.dest = cJSON_GetStringValue(root);
+                    }
+                    cJSON_Delete(root);
+                }
+                break;
+            }
+        }
+    }
+    return !out.empty();
 }
 
 //-----------------------------------------------------------------------------

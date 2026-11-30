@@ -117,6 +117,11 @@ public:
     static bool getDisplayName(const Glib::ustring &filename,
                                Glib::ustring &name, int &order);
 
+    /// Read the metadata of the script. Returns true if at least one of the
+    /// fields is present
+    static bool getMetadata(const Glib::ustring &filename,
+                            CLUTMetadata &out);
+
     void clearCache();
 
 private:

@@ -1429,7 +1429,7 @@ void updateFolderIconTheme()
         Glib::file_set_contents(
             Glib::build_filename(dst, "index.theme"),
             Glib::file_get_contents(Glib::build_filename(src, "index.theme")));
-        auto re = Glib::Regex::create("#2a7fff"); // the magic color
+        auto re = Glib::Regex::create("#2a7fff", Glib::REGEX_CASELESS); // the magic color
         Glib::Dir d(src_places);
         for (const auto &name : d) {
             Glib::ustring svg = Glib::file_get_contents(

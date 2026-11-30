@@ -31,6 +31,23 @@
 namespace art { namespace gui {
 
 
+/**
+ * A small "info" button that shows, in a popover, the metadata of a CTL script
+ * (@ART-description, @ART-author, @ART-license). It is hidden unless the
+ * script has at least one of them; fields that are missing show as "N/A".
+ */
+class CTLInfoButton: public Gtk::MenuButton {
+public:
+    CTLInfoButton();
+
+    /// update the metadata shown; an empty or non-CTL filename hides the button
+    void setScript(const Glib::ustring &filename);
+
+private:
+    Gtk::Label *label_;
+};
+
+
 class CLUTParamsPanel: public Gtk::VBox,
                        public AdjusterListener,
                        public CurveListener,

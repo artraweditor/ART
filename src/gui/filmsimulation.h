@@ -94,6 +94,7 @@ private:
     void afterToneCurveToggled();
 
     ClutComboBox *m_clutComboBox;
+    CTLInfoButton *info_button_;
     sigc::connection m_clutComboBoxConn;
     // Glib::ustring m_oldClutFilename;
 

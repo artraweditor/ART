@@ -22,7 +22,9 @@
 #include "curveeditor.h"
 #include "curveeditorgroup.h"
 #include "guiutils.h"
+#include "rtimage.h"
 #include "../engine/color.h"
+#include "../engine/clutstore.h"
 #include "../engine/rt_math.h"
 #include "../utils/multilangmgr.h"
 #include <cmath>
@@ -30,6 +32,55 @@
 
 namespace art { namespace gui {
 using namespace utils;
+
+
+CTLInfoButton::CTLInfoButton()
+{
+    set_image(*Gtk::manage(new RTImage("info-small.svg")));
+    set_relief(Gtk::RELIEF_NONE);
+    set_focus_on_click(false);
+    set_tooltip_text(M("CTLSCRIPT_INFO_TOOLTIP"));
+    set_no_show_all(true);
+    hide();
+
+    label_ = Gtk::manage(new Gtk::Label());
+    label_->set_line_wrap(true);
+    label_->set_max_width_chars(60);
+    label_->set_xalign(0.f);
+    // selectable (so that e.g. a URL can be copied), but never focused: a
+    // focused selectable label selects all its text and shows the caret
+    label_->set_selectable(true);
+    label_->set_can_focus(false);
+    label_->set_margin_top(8);
+    label_->set_margin_bottom(8);
+    label_->set_margin_start(8);
+    label_->set_margin_end(8);
+    auto popover = Gtk::manage(new Gtk::Popover());
+    popover->add(*label_);
+    label_->show();
+    popover->signal_show().connect(
+        [this]() { label_->select_region(0, 0); });
+    set_popover(*popover);
+}
+
+
+void CTLInfoButton::setScript(const Glib::ustring &filename)
+{
+    art::engine::CLUTMetadata md;
+    if (!filename.empty() &&
+        art::engine::CLUTStore::getMetadata(filename, md)) {
+        auto fmt = [](const char *label, const Glib::ustring &v) {
+            return "<b>" + Glib::ustring(M(label)) + "</b>\n" +
+                   Glib::Markup::escape_text(v.empty() ? M("CTLSCRIPT_INFO_NA") : v);
+        };
+        label_->set_markup(fmt("CTLSCRIPT_INFO_DESCRIPTION", md.description) +
+                           "\n\n" + fmt("CTLSCRIPT_INFO_AUTHOR", md.author) +
+                           "\n\n" + fmt("CTLSCRIPT_INFO_LICENSE", md.license));
+        show();
+        return;
+    }
+    hide();
+}
 
 
 namespace {
@@ -169,6 +220,7 @@ void CLUTParamsPanel::setParams(const art::engine::CLUTParamDescriptorList &para
     setExpandAlignProperties(r, false, false, Gtk::ALIGN_END,
                              Gtk::ALIGN_CENTER);
     r->set_relief(Gtk::RELIEF_NONE);
+    set_focus_on_click(false);
     r->get_style_context()->add_class(GTK_STYLE_CLASS_FLAT);
     r->set_can_focus(false);
     r->set_size_request(-1, 20);

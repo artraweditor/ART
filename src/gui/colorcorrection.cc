@@ -615,6 +615,8 @@ ColorCorrection::ColorCorrection()
         *Gtk::manage(new Gtk::Label(M("TP_COLORCORRECTION_MODE") + ": ")),
         Gtk::PACK_SHRINK);
     hb->pack_start(*mode);
+    info_button = Gtk::manage(new CTLInfoButton());
+    hb->pack_start(*info_button, Gtk::PACK_SHRINK, 2);
     box->pack_start(*hb);
 
     {
@@ -1234,6 +1236,8 @@ void ColorCorrection::regionShow(int idx)
         mode->set_active(0);
     }
 
+    updateInfo();
+
     static_cast<CurveDisplay *>(curve_rgb)->setDirty(true);
     curve_rgb->queue_draw();
 
@@ -1286,6 +1290,7 @@ void ColorCorrection::modeChanged()
     auto eid = (row == 1) ? EUID_ColorCorrection_Wheel_Jzazbz
                           : EUID_ColorCorrection_Wheel;
     wheel->setEditID(eid, BT_IMAGEFLOAT);
+    updateInfo();
 
     static_cast<CurveDisplay *>(curve_rgb)->setDirty(true);
     curve_rgb->queue_draw();
@@ -1534,8 +1539,20 @@ void ColorCorrection::drawCurve(bool rgb, Cairo::RefPtr<Cairo::Context> cr,
     }
 }
 
+void ColorCorrection::updateInfo()
+{
+    if (mode->get_active_row_number() >= 4) {
+        auto fn = lut_filename->get_filename();
+        info_button->setScript(fn.empty() ? Glib::ustring()
+                                          : Glib::filename_to_utf8(fn));
+    } else {
+        info_button->setScript("");
+    }
+}
+
 void ColorCorrection::lutChanged()
 {
+    updateInfo();
     if (listener) {
         auto fn = Glib::filename_to_utf8(lut_filename->get_filename());
 
