@@ -233,8 +233,24 @@ art::engine::LCPProfile::LCPProfile(const Glib::ustring &fname)
             done = feof(pFile);
 
             if (XML_Parse(parser, buf, bytesRead, done) == XML_STATUS_ERROR) {
-                XML_ParserFree(parser);
-                throw "Invalid XML in LCP file";
+                // Some vendor-supplied profiles are truncated: they lack the
+                // closing tag(s) of the root element (e.g. </x:xmpmeta>).
+                // Accept that, but only if the error is the premature end of
+                // the document and at least one complete profile was read.
+                const bool truncated =
+                    done && persModelCount > 0 &&
+                    XML_GetErrorCode(parser) == XML_ERROR_NO_ELEMENTS;
+                if (!truncated) {
+                    XML_ParserFree(parser);
+                    fclose(pFile);
+                    throw "Invalid XML in LCP file";
+                }
+                if (settings->verbose) {
+                    std::printf("LCP: %s is truncated, using the profiles "
+                                "read so far\n",
+                                fname.c_str());
+                }
+                break;
             }
         } while (!done);
 
