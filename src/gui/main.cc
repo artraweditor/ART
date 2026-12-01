@@ -397,7 +397,20 @@ public:
 #endif // __APPLE__
     }
 
+    // valid after run(): Gio::Application::is_remote() asserts once the
+    // application has been unregistered, so record it while it is running
+    bool isPrimary() const { return primary_; }
+
 private:
+    void on_startup() override
+    {
+        // only the primary instance emits "startup"
+        primary_ = true;
+        Gtk::Application::on_startup();
+    }
+
+    bool primary_ = false;
+
     bool create_window()
     {
         if (rtWindow) {
@@ -857,7 +870,7 @@ int main(int argc, char **argv)
             }
         }
         ret = app.run(int(app_argv.size()) - 1, app_argv.data());
-        busGuard.stopOnExit(!app.is_remote());
+        busGuard.stopOnExit(app.isPrimary());
     } else if (fatalError.empty() && remote) {
 #if 1 // ndef __APPLE__
         char *app_argv[2] = {const_cast<char *>(options.ART_base_dir.c_str())};
@@ -875,7 +888,7 @@ int main(int argc, char **argv)
         PrivateBusGuard busGuard;
         RTApplication app;
         ret = app.run(app_argc, app_argv);
-        busGuard.stopOnExit(!app.is_remote());
+        busGuard.stopOnExit(app.isPrimary());
     } else {
         if (fatalError.empty() && init_rt()) {
             Gtk::Main m(&argc, &argv);
