@@ -1,7 +1,7 @@
 #00 Hungary - Hungarian
 #01 Developers should add translations to this file and then run the 'generateTranslationDiffs' Bash script to update other locales.
 #02 Translators please append a comment here with the current date and your name(s) as used in the RawTherapee/ART forum or Bitbucket page, e.g.:
-#03 2026-10-29 Bereczky Péter
+#03 2026-11-11 Bereczky Péter
 # ART version: 1.26.11
 ABOUT_TAB_BUILD;Verzió
 ABOUT_TAB_CREDITS;Szerzők
@@ -1012,6 +1012,10 @@ PARTIALPASTE_VIBRANCE;Élénkség
 PARTIALPASTE_VIGNETTING;Peremsötétedés-korrekció
 PARTIALPASTE_WHITEBALANCE;Fehéregyensúly
 PREFERENCES_ADD;Hozzáad
+PREFERENCES_ADJUSTER_DELAY;Csúszka frissítésének késleltetése
+PREFERENCES_ADJUSTER_DELAY_TOOLTIP;A csúszka mozgásának megállása után mennyi ideig (ms-ban) várjon, mielőtt az előnézetet frissítené? Az alacsonyabb értékek hatására az előnézet szorosabban követi a csúszkát, de gyakoribb frissítéseket eredményez. 0 érték esetén minden változáskor frissül.
+PREFERENCES_ADJUSTER_MAX_DELAY;Késleltetés lassú eszközök esetén (ms)
+PREFERENCES_ADJUSTER_MIN_DELAY;Késleltetés a legtöbb eszköz esetében (ms)
 PREFERENCES_ADJUSTER_FORCE_LINEAR;Lineáris skála kényszerítése a beállító csúszkáknál
 PREFERENCES_APPEARANCE;Megjelenés
 PREFERENCES_APPEARANCE_COLORPICKERFONT;Színválasztó betűtípusa
@@ -1155,6 +1159,8 @@ PREFERENCES_PREVDEMO;Előnézet pontossága
 PREFERENCES_PREVDEMO_FAST;Gyors
 PREFERENCES_PREVDEMO_LABEL;Az előnézethez használt színrekonstrukciós módszer <100%-os nagyításnál:
 PREFERENCES_PREVDEMO_SIDECAR;A kísérőfájl szerint
+PREFERENCES_PREVIEW_ABORT_STALE;Az előnézet frissítésének megszakítása újabb módosítás érkezésekor
+PREFERENCES_PREVIEW_ABORT_STALE_TOOLTIP;Javítja a részletes előnézet frissítésének reakcióidejét a csúszkák mozgatása közben, azonban lassú feldolgozás esetén előfordulhat, hogy az előnézet csak a csúszka mozgatásának befejezése után frissül. Kikapcsolásával visszaállítható a korábbi működés, amelyben minden frissítés mindig teljes egészében végbemegy.
 PREFERENCES_PREVIEW_RESAMPLING_QUALITY;Az előnézeti kép újramintavételezési minősége <100%-os nagyításnál:
 PREFERENCES_PRINTER;Soft-Proofing
 PREFERENCES_PROFILEHANDLING;Feldolgozási profil kezelése
