@@ -33,12 +33,18 @@
 #32 2026-06-10  Ohnishi, Yasuo, updates for 1.26.6
 #33 2026-10-07  Ohnishi, Yasuo, updates for 1.26.10
 #34 2026-11-04  Ohnishi, Yasuo, updates for 1.26.11
+#35 2026-12-02  Ohnishi, Yasuo, updates for 1.26.12
 ABOUT_TAB_BUILD;バージョン
 ABOUT_TAB_CREDITS;クレジット
 ABOUT_TAB_LICENSE;ライセンス
 ABOUT_TAB_RELEASENOTES;リリースノート
 ABOUT_TAB_SPLASH;スプラッシュ
 ADJUSTER_RESET_TO_DEFAULT;<b>クリック</b> - デフォルト値にリセット\n<b>%mouse_primary%</b>+<b>クリック</b> - 最後に保存した値にリセット
+CTLSCRIPT_INFO_AUTHOR;作者
+CTLSCRIPT_INFO_DESCRIPTION;スクリプト名
+CTLSCRIPT_INFO_LICENSE;ライセンス
+CTLSCRIPT_INFO_NA;N/A
+CTLSCRIPT_INFO_TOOLTIP;スクリプトの説明
 CTL_SIGMOID;シグモイド・トーンマッパー
 CTL_SIGMOID_BASE_PRIMARIES;基本原色
 CTL_SIGMOID_INSET;純色度の減衰
@@ -98,6 +104,9 @@ ERROR_MSG_INVALID_PROFILE;不適切なプロファイルです: %1
 ERROR_MSG_INVALID_PSF;不適切なPSFファイルです: %1
 ERROR_MSG_INVALID_LUT_PARAMS;次の値は誤った LUT パラメータです: %1
 ERROR_MSG_INVALID_WB;無効なホワイトバランス係数です
+ERROR_MSG_INPUT_PROFILE;入力プロファイル %1 を読込めないので 代わりにカメラカラーマトリックスを使ってください
+ERROR_MSG_INPUT_PROFILE_TRANSFORM;入力プロファイル %1 が無効です (カラー変換が行われません) 代わりにカメラカラーマトリックスを使ってください
+ERROR_MSG_CAMERA_PROFILE_TRANSFORM;カメラプロファイルによるカラー変換が行えないので イメージは変わりません
 EXIFFILTER_APERTURE;絞り
 EXIFFILTER_CAMERA;カメラ
 EXIFFILTER_DATE;日時
@@ -156,13 +165,13 @@ FILEBROWSER_APPLYPROFILE;プロファイルの適用
 FILEBROWSER_APPLYPROFILE_PARTIAL;プロファイルの適用 (一部)
 FILEBROWSER_AUTODARKFRAME;オート･ダークフレーム
 FILEBROWSER_AUTOFLATFIELD;オート･フラットフィールド
-FILEBROWSER_BROWSEPATHBUTTONHINT;サムネイルのリストを更新\nショートカット: <b>%shortcut(filecatalog.refresh)%</b>
-FILEBROWSER_BROWSEPATHHINT;参照するパスを入力します\n<b>%shortcut(filecatalog.focus_path)%</b> パスのテキストボックスにフォーカス\n<b>Enter</b> / <b>Ctrl-Enter</b>その場所をブラウズします\n<b>Esc</b> 変更をクリア\n<b>Shift-Esc</b>フォーカスを削除\nパスのショートカット:\n  <b>~</b> - ユーザーのホームディレクトリ\n  <b>!</b> - ユーザーの画像ディレクトリ
+FILEBROWSER_BROWSEPATHBUTTONHINT;サムネイルのリストを更新\nショートカットキー: <b>%shortcut(filecatalog.refresh)%</b>
+FILEBROWSER_BROWSEPATHHINT;参照するパスを入力します\n<b>%shortcut(filecatalog.focus_path)%</b> パスのテキストボックスにフォーカス\n<b>Enter</b> / <b>Ctrl-Enter</b>その場所をブラウズします\n<b>Esc</b> 変更をクリア\n<b>Shift-Esc</b>フォーカスを削除\nパスのショートカットキー:\n  <b>~</b> - ユーザーのホームディレクトリ\n  <b>!</b> - ユーザーの画像ディレクトリ
 FILEBROWSER_CACHE;キャッシュ
 FILEBROWSER_CACHECLEARFROMFULL;プロファイルを含めキャッシュ内をクリアにする
 FILEBROWSER_CACHECLEARFROMPARTIAL;プロファイルを除き キャッシュ内をクリアにする
 FILEBROWSER_CLEARPROFILE;プロファイルのクリア
-FILEBROWSER_COLORLABEL_TOOLTIP;カラー･ラベル\n\nドロップダウン･メニューもしくは ショートカット:\n<b>%shortcut(filebrowser.set_label.0)%</b> カラーなし\n<b>%shortcut(filebrowser.set_label.1)%</b> レッド\n<b>%shortcut(filebrowser.set_label.2)%</b> イエロー\n<b>%shortcut(filebrowser.set_label.3)%</b> グリーン\n<b>%shortcut(filebrowser.set_label.4)%</b> ブルー\n<b>%shortcut(filebrowser.set_label.5)%</b> パープル
+FILEBROWSER_COLORLABEL_TOOLTIP;カラー･ラベル\n\nドロップダウン･メニューもしくは ショートカットキー:\n<b>%shortcut(filebrowser.set_label.0)%</b> カラーなし\n<b>%shortcut(filebrowser.set_label.1)%</b> レッド\n<b>%shortcut(filebrowser.set_label.2)%</b> イエロー\n<b>%shortcut(filebrowser.set_label.3)%</b> グリーン\n<b>%shortcut(filebrowser.set_label.4)%</b> ブルー\n<b>%shortcut(filebrowser.set_label.5)%</b> パープル
 FILEBROWSER_COPYPROFILE;プロファイルをコピー
 FILEBROWSER_CURRENT_NAME;現在の名前:
 FILEBROWSER_DARKFRAME;ダークフレーム
@@ -215,13 +224,13 @@ FILEBROWSER_POPUPTRASH;ゴミ箱へ移動
 FILEBROWSER_POPUPUNRANK;ランクなし
 FILEBROWSER_POPUPUNTRASH;ゴミ箱から移動
 FILEBROWSER_QUERYBUTTONHINT;検索ボックス内のヒントをクリア
-FILEBROWSER_QUERYHINT;ファイルを検索する. <i>ファイル名の一部</i>でも可. 複数の場合は <i>ファイル名をカンマで区切る</i>\n例 <i>1001,1004,1199</i>\n\n入力した名前以外のファイルを検索する場合は 先頭に<i>!=</i>を入れる\n例 <i>!=1001,1004,1199</i>\n\nショートカット:\n<b>%shortcut(filecatalog.focus_query)%</b> 検索ボックスをフォーカスにする\n<b>Enter</b> 検索を開始\n<b>Shift-Esc</b> クリア\n<b>Esc</b>フォーカスを解除
+FILEBROWSER_QUERYHINT;ファイルを検索する. <i>ファイル名の一部</i>でも可. 複数の場合は <i>ファイル名をカンマで区切る</i>\n例 <i>1001,1004,1199</i>\n\n入力した名前以外のファイルを検索する場合は 先頭に<i>!=</i>を入れる\n例 <i>!=1001,1004,1199</i>\n\nショートカットキー:\n<b>%shortcut(filecatalog.focus_query)%</b> 検索ボックスをフォーカスにする\n<b>Enter</b> 検索を開始\n<b>Shift-Esc</b> クリア\n<b>Esc</b>フォーカスを解除
 FILEBROWSER_QUERYLABEL; 検索:
-FILEBROWSER_RANK1_TOOLTIP;ランク 1 *\nショートカット: <b>%shortcut(filebrowser.set_rank.1)%</b>
-FILEBROWSER_RANK2_TOOLTIP;ランク 2 *\nショートカット: <b>%shortcut(filebrowser.set_rank.2)%</b>
-FILEBROWSER_RANK3_TOOLTIP;ランク 3 *\nショートカット: <b>%shortcut(filebrowser.set_rank.3)%</b>
-FILEBROWSER_RANK4_TOOLTIP;ランク 4 *\nショートカット: <b>%shortcut(filebrowser.set_rank.4)%</b>
-FILEBROWSER_RANK5_TOOLTIP;ランク 5 *\nショートカット: <b>%shortcut(filebrowser.set_rank.5)%</b>
+FILEBROWSER_RANK1_TOOLTIP;ランク 1 *\nショートカットキー: <b>%shortcut(filebrowser.set_rank.1)%</b>
+FILEBROWSER_RANK2_TOOLTIP;ランク 2 *\nショートカットキー: <b>%shortcut(filebrowser.set_rank.2)%</b>
+FILEBROWSER_RANK3_TOOLTIP;ランク 3 *\nショートカットキー: <b>%shortcut(filebrowser.set_rank.3)%</b>
+FILEBROWSER_RANK4_TOOLTIP;ランク 4 *\nショートカットキー: <b>%shortcut(filebrowser.set_rank.4)%</b>
+FILEBROWSER_RANK5_TOOLTIP;ランク 5 *\nショートカットキー: <b>%shortcut(filebrowser.set_rank.5)%</b>
 FILEBROWSER_RENAMEDLGLABEL;ファイル名変更/ファイル移動
 FILEBROWSER_RENAME_DIALOG_LOAD_TIP;設定をファイルから読込
 FILEBROWSER_RENAME_DIALOG_SAVE_TIP;設定をファイルに保存
@@ -235,27 +244,27 @@ FILEBROWSER_SESSION_REMOVE_LABEL;選択したファイルをセッションか�
 FILEBROWSER_SESSION_LOAD_LABEL;ファイルからセッションを読み込む
 FILEBROWSER_SESSION_SAVE_LABEL;セッションをファイルに保存する
 FILECHOOSER_FILTER_ARS;ART セッションファイル (*.ars)
-FILEBROWSER_SHOWCOLORLABEL1HINT;レッド･ラベルの画像を表示\nショートカット: <b>%shortcut(filecatalog.filter_label.1)%</b>
-FILEBROWSER_SHOWCOLORLABEL2HINT;イエロー･ラベルの画像を表示\nショートカット: <b>%shortcut(filecatalog.filter_label.2)%</b>
-FILEBROWSER_SHOWCOLORLABEL3HINT;グリーン･ラベルの画像を表示\nショートカット: <b>%shortcut(filecatalog.filter_label.3)%</b>
-FILEBROWSER_SHOWCOLORLABEL4HINT;ブルー･ラベルの画像を表示\nショートカット: <b>%shortcut(filecatalog.filter_label.4)%</b>
-FILEBROWSER_SHOWCOLORLABEL5HINT;パープル･ラベルの画像を表示\nショートカット: <b>%shortcut(filecatalog.filter_label.5)%</b>
-FILEBROWSER_SHOWDIRHINT;全ての絞り込みをクリア\nショートカット: <b>%shortcut(filecatalog.filter_clear)%</b>
-FILEBROWSER_SHOWEDITEDHINT;編集済み画像を表示\nショートカット: <b>%shortcut(filecatalog.filter_edited)%</b>
-FILEBROWSER_SHOWEDITEDNOTHINT;未編集画像を表示\nショートカット: <b>%shortcut(filecatalog.filter_not_edited)%</b>
-FILEBROWSER_SHOWEXIFINFO;EXIF情報を表示\nショートカット: <b>%shortcut(filecatalog.toggle_exif)%</b>
+FILEBROWSER_SHOWCOLORLABEL1HINT;レッド･ラベルの画像を表示\nショートカットキー: <b>%shortcut(filecatalog.filter_label.1)%</b>
+FILEBROWSER_SHOWCOLORLABEL2HINT;イエロー･ラベルの画像を表示\nショートカットキー: <b>%shortcut(filecatalog.filter_label.2)%</b>
+FILEBROWSER_SHOWCOLORLABEL3HINT;グリーン･ラベルの画像を表示\nショートカットキー: <b>%shortcut(filecatalog.filter_label.3)%</b>
+FILEBROWSER_SHOWCOLORLABEL4HINT;ブルー･ラベルの画像を表示\nショートカットキー: <b>%shortcut(filecatalog.filter_label.4)%</b>
+FILEBROWSER_SHOWCOLORLABEL5HINT;パープル･ラベルの画像を表示\nショートカットキー: <b>%shortcut(filecatalog.filter_label.5)%</b>
+FILEBROWSER_SHOWDIRHINT;全ての絞り込みをクリア\nショートカットキー: <b>%shortcut(filecatalog.filter_clear)%</b>
+FILEBROWSER_SHOWEDITEDHINT;編集済み画像を表示\nショートカットキー: <b>%shortcut(filecatalog.filter_edited)%</b>
+FILEBROWSER_SHOWEDITEDNOTHINT;未編集画像を表示\nショートカットキー: <b>%shortcut(filecatalog.filter_not_edited)%</b>
+FILEBROWSER_SHOWEXIFINFO;EXIF情報を表示\nショートカットキー: <b>%shortcut(filecatalog.toggle_exif)%</b>
 FILEBROWSER_SHOWNOTTRASHHINT;未削除画像のみ表示
 FILEBROWSER_SHOWORIGINALHINT;元画像だけを表示\n\nファイル名は同じだが拡張子が異なる画像がある場合は 環境設定の中のファイルブラウザタブにある拡張子リストの上位に位置する拡張子を持った画像を元画像とする.
-FILEBROWSER_SHOWRANK1HINT;１つ星ランクを表示\nショートカット: <b>%shortcut(filecatalog.filter_rank.1)%</b>
-FILEBROWSER_SHOWRANK2HINT;２つ星ランクを表示\nショートカット: <b>%shortcut(filecatalog.filter_rank.2)%</b>
-FILEBROWSER_SHOWRANK3HINT;３つ星ランクを表示\nショートカット: <b>%shortcut(filecatalog.filter_rank.3)%</b>
-FILEBROWSER_SHOWRANK4HINT;４つ星ランクを表示\nショートカット: <b>%shortcut(filecatalog.filter_rank.4)%</b>
-FILEBROWSER_SHOWRANK5HINT;５つ星ランクを表示\nショートカット: <b>%shortcut(filecatalog.filter_rank.5)%</b>
-FILEBROWSER_SHOWRECENTLYSAVEDHINT;最近保存された画像を表示\nショートカット:  <b>%shortcut(filecatalog.filter_recently_saved)%</b>
-FILEBROWSER_SHOWRECENTLYSAVEDNOTHINT;最近保存されていない画像を表示\nショートカット: <b>%shortcut(filecatalog.filter_not_recently_saved)%</b>
-FILEBROWSER_SHOWTRASHHINT;ゴミ箱の内容を表示\nショートカット: <b>%shortcut(filecatalog.toggle_trash)%</b>
-FILEBROWSER_SHOWUNCOLORHINT;カラー･ラベルのない画像を表示\nショートカット: <b>%shortcut(filecatalog.filter_no_label)%</b>
-FILEBROWSER_SHOWUNRANKHINT;ランクなし画像を表示\nショートカット:  <b>%shortcut(filecatalog.filter_unranked)%</b>
+FILEBROWSER_SHOWRANK1HINT;１つ星ランクを表示\nショートカットキー: <b>%shortcut(filecatalog.filter_rank.1)%</b>
+FILEBROWSER_SHOWRANK2HINT;２つ星ランクを表示\nショートカットキー: <b>%shortcut(filecatalog.filter_rank.2)%</b>
+FILEBROWSER_SHOWRANK3HINT;３つ星ランクを表示\nショートカットキー: <b>%shortcut(filecatalog.filter_rank.3)%</b>
+FILEBROWSER_SHOWRANK4HINT;４つ星ランクを表示\nショートカットキー: <b>%shortcut(filecatalog.filter_rank.4)%</b>
+FILEBROWSER_SHOWRANK5HINT;５つ星ランクを表示\nショートカットキー: <b>%shortcut(filecatalog.filter_rank.5)%</b>
+FILEBROWSER_SHOWRECENTLYSAVEDHINT;最近保存された画像を表示\nショートカットキー:  <b>%shortcut(filecatalog.filter_recently_saved)%</b>
+FILEBROWSER_SHOWRECENTLYSAVEDNOTHINT;最近保存されていない画像を表示\nショートカットキー: <b>%shortcut(filecatalog.filter_not_recently_saved)%</b>
+FILEBROWSER_SHOWTRASHHINT;ゴミ箱の内容を表示\nショートカットキー: <b>%shortcut(filecatalog.toggle_trash)%</b>
+FILEBROWSER_SHOWUNCOLORHINT;カラー･ラベルのない画像を表示\nショートカットキー: <b>%shortcut(filecatalog.filter_no_label)%</b>
+FILEBROWSER_SHOWUNRANKHINT;ランクなし画像を表示\nショートカットキー:  <b>%shortcut(filecatalog.filter_unranked)%</b>
 FILEBROWSER_SORT_LABEL;サムネイル順序
 FILEBROWSER_SORT_FILENAME;ファイル名
 FILEBROWSER_SORT_FILENAME_REV;ファイル名 (逆順)
@@ -266,9 +275,9 @@ FILEBROWSER_SORT_MODTIME_REV;ファイル更新日時 (逆順)
 FILEBROWSER_SORT_PROCTIME;最終保存日時
 FILEBROWSER_SORT_PROCTIME_REV;最終保存日時 (逆順)
 FILEBROWSER_THUMBSIZE;サムネイルのサイズ
-FILEBROWSER_UNRANK_TOOLTIP;ランクなし\nショートカット: <b>%shortcut(filebrowser.set_rank.0)%</b>
-FILEBROWSER_ZOOMINHINT;サムネイルサイズの拡大\nショートカット: <b>%shortcut(filecatalog.zoom_in)%</b>
-FILEBROWSER_ZOOMOUTHINT;サムネイルサイズの縮小\nショートカット: <b>%shortcut(filecatalog.zoom_out)%</b>
+FILEBROWSER_UNRANK_TOOLTIP;ランクなし\nショートカットキー: <b>%shortcut(filebrowser.set_rank.0)%</b>
+FILEBROWSER_ZOOMINHINT;サムネイルサイズの拡大\nショートカットキー: <b>%shortcut(filecatalog.zoom_in)%</b>
+FILEBROWSER_ZOOMOUTHINT;サムネイルサイズの縮小\nショートカットキー: <b>%shortcut(filecatalog.zoom_out)%</b>
 FILECHOOSER_FILTER_ANY;全てのファイル
 FILECHOOSER_FILTER_COLPROF;カラープロファイル
 FILECHOOSER_FILTER_CURVE;カーブファイル
@@ -765,7 +774,7 @@ HISTORY_MSG_TONECURVE_MODE;トーンカーブ - モード
 HISTORY_MSG_TONECURVE_WHITEPOINT;トーンカーブ - ホワイトポイント
 HISTORY_MSG_WBALANCE_MULT;ホワイトバランス - multipliers
 HISTORY_NEWSNAPSHOT;追加
-HISTORY_NEWSNAPSHOT_TOOLTIP;ショートカット: <b>%shortcut(editor.add_snapshot)%</b>
+HISTORY_NEWSNAPSHOT_TOOLTIP;ショートカットキー: <b>%shortcut(editor.add_snapshot)%</b>
 HISTORY_SNAPSHOT;スナップショット
 HISTORY_SNAPSHOTS;スナップショット
 HISTORY_SNAPSHOT_CONFIRM_UPDATE;現在のスナップショットを上書き?
@@ -811,17 +820,17 @@ ICCPROFCREATOR_SAVEDIALOG_TITLE;...でICCプロファイルを保存
 ICCPROFCREATOR_SLOPE;勾配
 ICCPROFCREATOR_TRC_PRESET;トーン再現カーブ:
 INSPECTOR_ENABLE_CMS;カラーマネジメント有効化.
-INSPECTOR_FOCUS_MASK;フォーカスマスク.\nショートカット: <b>%shortcut(inspector.toggle_focus_mask)%</b>.
-INSPECTOR_HISTOGRAM;ヒストグラム.\nショートカット: <b>%shortcut(inspector.toggle_histogram)%</b>.
-INSPECTOR_INFO;情報.\nショートカット: <b>%shortcut(inspector.toggle_info)%</b>.
-INSPECTOR_PREVIEW;埋込プレビュー画像.\nショートカット: <b>%shortcut(inspector.mode_jpeg)%</b>.
-INSPECTOR_RAW_LINEAR;リニアトーンカーブを使った高速Rawレンダリング.\nショートカット: <b>%shortcut(inspector.mode_raw_linear)%</b>.
-INSPECTOR_RAW_FILM;フィルム状トーンカーブを使った高速Rawレンダリング.\nショートカット: <b>%shortcut(inspector.mode_raw_film_curve)%</b>.
-INSPECTOR_RAW_CLIP;クリップされたRawピクセル.\nショートカット: <b>%shortcut(inspector.mode_raw_clip_warning)%</b>.
-INSPECTOR_RAW_SHADOW;シャドウ増幅トーンカーブを使った高速Rawレンダリング.\nショートカット: <b>%shortcut(inspector.mode_raw_shadow_boost)%</b>.
-INSPECTOR_SPLIT;分割表示 (Split view).\nショートカット: <b>%shortcut(inspector.toggle_split)%</b>.
-INSPECTOR_ZOOM_FIT;ウィンドウに合わせる.\nショートカット: <b>%shortcut(inspector.zoom_fit)%</b>.
-INSPECTOR_ZOOM_11;100%にズーム.\nショートカット: <b>%shortcut(inspector.zoom_100)%</b>.
+INSPECTOR_FOCUS_MASK;フォーカスマスク.\nショートカットキー: <b>%shortcut(inspector.toggle_focus_mask)%</b>.
+INSPECTOR_HISTOGRAM;ヒストグラム.\nショートカットキー: <b>%shortcut(inspector.toggle_histogram)%</b>.
+INSPECTOR_INFO;情報.\nショートカットキー: <b>%shortcut(inspector.toggle_info)%</b>.
+INSPECTOR_PREVIEW;埋込プレビュー画像.\nショートカットキー: <b>%shortcut(inspector.mode_jpeg)%</b>.
+INSPECTOR_RAW_LINEAR;リニアトーンカーブを使った高速Rawレンダリング.\nショートカットキー: <b>%shortcut(inspector.mode_raw_linear)%</b>.
+INSPECTOR_RAW_FILM;フィルム状トーンカーブを使った高速Rawレンダリング.\nショートカットキー: <b>%shortcut(inspector.mode_raw_film_curve)%</b>.
+INSPECTOR_RAW_CLIP;クリップされたRawピクセル.\nショートカットキー: <b>%shortcut(inspector.mode_raw_clip_warning)%</b>.
+INSPECTOR_RAW_SHADOW;シャドウ増幅トーンカーブを使った高速Rawレンダリング.\nショートカットキー: <b>%shortcut(inspector.mode_raw_shadow_boost)%</b>.
+INSPECTOR_SPLIT;分割表示 (Split view).\nショートカットキー: <b>%shortcut(inspector.toggle_split)%</b>.
+INSPECTOR_ZOOM_FIT;ウィンドウに合わせる.\nショートカットキー: <b>%shortcut(inspector.zoom_fit)%</b>.
+INSPECTOR_ZOOM_11;100%にズーム.\nショートカットキー: <b>%shortcut(inspector.zoom_100)%</b>.
 IPTCPANEL_CATEGORY;カテゴリ
 IPTCPANEL_CATEGORYHINT;画像の意図
 IPTCPANEL_CITY;都市
@@ -868,25 +877,25 @@ LABMASKS_AREA_MASK_EMPTY_WARNING;警告: 今のエリアの形の組合わせで
 LINKED_MASK_NOT_FOUND_WARNING;警告: 転用するマスク "%1->%2" が見当たりません
 MAIN_BUTTON_FULLSCREEN;フルスクリーン
 MAIN_BUTTON_ICCPROFCREATOR;ICCプロファイルクリエーター
-MAIN_BUTTON_NAVNEXT_TOOLTIP;エディタで開いている画像の次の画像に移動します\nショートカット: <b>%shortcut(editor.next_image)%</b>\n\nファイルブラウザで選択したサムネイルの次の画像に移動するには\nショートカット: <b>%shortcut(filebrowser.open_next)%</b>
-MAIN_BUTTON_NAVPREV_TOOLTIP;エディタで開いている画像の前の画像に移動します\nショートカット: <b>%shortcut(editor.previous_image)%</b>\n\nファイルブラウザで選択したサムネイルの前の画像に移動するには\nショートカット: <b>%shortcut(filebrowser.open_previous)%</b>
-MAIN_BUTTON_NAVSYNC_TOOLTIP;現在開いている画像のサムネイルを明示しエディタとファイルブラウザを同期させ ファイルブラウザでのフィルタをクリアします \nショートカット: <b>%shortcut(editor.sync_file_browser_clear_filters)%</b>\n\n上記と同じですが ファイルブラウザでのフィルタをクリアしません\nショートカット: <b>%shortcut(editor.sync_file_browser)%</b>\n(開かれていても フィルターで除外されたファイルのサムネイルは 表示されませんので注意してください).
+MAIN_BUTTON_NAVNEXT_TOOLTIP;エディタで開いている画像の次の画像に移動します\nショートカットキー: <b>%shortcut(editor.next_image)%</b>\n\nファイルブラウザで選択したサムネイルの次の画像に移動するには\nショートカットキー: <b>%shortcut(filebrowser.open_next)%</b>
+MAIN_BUTTON_NAVPREV_TOOLTIP;エディタで開いている画像の前の画像に移動します\nショートカットキー: <b>%shortcut(editor.previous_image)%</b>\n\nファイルブラウザで選択したサムネイルの前の画像に移動するには\nショートカットキー: <b>%shortcut(filebrowser.open_previous)%</b>
+MAIN_BUTTON_NAVSYNC_TOOLTIP;現在開いている画像のサムネイルを明示しエディタとファイルブラウザを同期させ ファイルブラウザでのフィルタをクリアします \nショートカットキー: <b>%shortcut(editor.sync_file_browser_clear_filters)%</b>\n\n上記と同じですが ファイルブラウザでのフィルタをクリアしません\nショートカットキー: <b>%shortcut(editor.sync_file_browser)%</b>\n(開かれていても フィルターで除外されたファイルのサムネイルは 表示されませんので注意してください).
 MAIN_BUTTON_PREFERENCES;環境設定
-MAIN_BUTTON_PUTTOQUEUE_TOOLTIP;現在の画像をキュー処理に追加 (%mouse_primary%-clickで即時出力)\nショートカット: <b>%shortcut(editor.queue)%</b> (<b>%shortcut(editor.queue_fast)%</b>で即時出力)
-MAIN_BUTTON_SAVE_TOOLTIP;現在の画像を保存 (%mouse_primary%-clickで即時出力)\nショートカット: <b>%shortcut(editor.save)%</b> (<b>%shortcut(editor.save_fast)%</b>で即時出力)
+MAIN_BUTTON_PUTTOQUEUE_TOOLTIP;現在の画像をキュー処理に追加 (%mouse_primary%-clickで即時出力)\nショートカットキー: <b>%shortcut(editor.queue)%</b> (<b>%shortcut(editor.queue_fast)%</b>で即時出力)
+MAIN_BUTTON_SAVE_TOOLTIP;現在の画像を保存 (%mouse_primary%-clickで即時出力)\nショートカットキー: <b>%shortcut(editor.save)%</b> (<b>%shortcut(editor.save_fast)%</b>で即時出力)
 MAIN_BUTTON_SENDTOEDITOR;外部エディタで画像を編集
-MAIN_BUTTON_SENDTOEDITOR_TOOLTIP;現在の画像を外部エディタで編集\nショートカット: <b>%shortcut(editor.send_to_external_editor)%</b> (<b>%shortcut(editor.send_to_external_editor_alt)%</b> で即時出力)
-MAIN_BUTTON_SHOWHIDESIDEPANELS_TOOLTIP;表示/非表示 すべてのパネル\nショートカット: <b>%shortcut(editor.maximize_preview)%</b>
+MAIN_BUTTON_SENDTOEDITOR_TOOLTIP;現在の画像を外部エディタで編集\nショートカットキー: <b>%shortcut(editor.send_to_external_editor)%</b> (<b>%shortcut(editor.send_to_external_editor_alt)%</b> で即時出力)
+MAIN_BUTTON_SHOWHIDESIDEPANELS_TOOLTIP;表示/非表示 すべてのパネル\nショートカットキー: <b>%shortcut(editor.maximize_preview)%</b>
 MAIN_BUTTON_UNFULLSCREEN;フルスクリーン解除
 MAIN_FRAME_EDITOR;編集
-MAIN_FRAME_EDITOR_TOOLTIP; 編集\nショートカット: <b>%shortcut(window.show_editor)%</b>
+MAIN_FRAME_EDITOR_TOOLTIP; 編集\nショートカットキー: <b>%shortcut(window.show_editor)%</b>
 MAIN_FRAME_FILEBROWSER;ファイルブラウザ
-MAIN_FRAME_FILEBROWSER_TOOLTIP; ファイル･ブラウザ\nショートカット: <b>%shortcut(window.show_file_browser)%</b>
+MAIN_FRAME_FILEBROWSER_TOOLTIP; ファイル･ブラウザ\nショートカットキー: <b>%shortcut(window.show_file_browser)%</b>
 MAIN_FRAME_PLACES;場所
 MAIN_FRAME_PLACES_ADD;追加
 MAIN_FRAME_PLACES_DEL;削除
 MAIN_FRAME_QUEUE;キュー
-MAIN_FRAME_QUEUE_TOOLTIP;キューで処理します\nショートカット:  <b>%shortcut(window.show_queue)%</b>
+MAIN_FRAME_QUEUE_TOOLTIP;キューで処理します\nショートカットキー:  <b>%shortcut(window.show_queue)%</b>
 MAIN_FRAME_RECENT;最近開いたフォルダ
 MAIN_MSG_ALREADYEXISTS;ファイルはすでに存在します
 MAIN_MSG_AUTOSAVING;自動保存中...
@@ -904,54 +913,54 @@ MAIN_MSG_SETPATHFIRST;この関数を使用するには 最初に環境設定で
 MAIN_MSG_TOOMANYOPENEDITORS;編集画面が多すぎます\n操作を続けるには何れかの画面を閉じてください
 MAIN_MSG_WRITEFAILED;書き込みに失敗しました\n\n<b>"%1"</b>\n\nフォルダが在るか書き込み権限を持っているか確認してください
 MAIN_TAB_ADVANCED;高度な機能
-MAIN_TAB_ADVANCED_TOOLTIP;ショートカット: <b>Alt-w</b>
+MAIN_TAB_ADVANCED_TOOLTIP;ショートカットキー: <b>Alt-w</b>
 MAIN_TAB_COLOR;カラー
-MAIN_TAB_COLOR_TOOLTIP;ショートカット: <b>%shortcut(toolpanel.tab_color)%</b>
+MAIN_TAB_COLOR_TOOLTIP;ショートカットキー: <b>%shortcut(toolpanel.tab_color)%</b>
 MAIN_TAB_DETAIL;ディテール
-MAIN_TAB_DETAIL_TOOLTIP;ショートカット: <b>%shortcut(toolpanel.tab_details)%</b>
+MAIN_TAB_DETAIL_TOOLTIP;ショートカットキー: <b>%shortcut(toolpanel.tab_details)%</b>
 MAIN_TAB_DEVELOP;一括編集
 MAIN_TAB_EFFECTS;特殊効果
-MAIN_TAB_EFFECTS_TOOLTIP;ショートカット: <b>%shortcut(toolpanel.tab_effects)%</b>
+MAIN_TAB_EFFECTS_TOOLTIP;ショートカットキー: <b>%shortcut(toolpanel.tab_effects)%</b>
 MAIN_TAB_EXIF;Exif
 MAIN_TAB_EXPORT;高速書き出し
 MAIN_TAB_EXPOSURE;露出
-MAIN_TAB_EXPOSURE_TOOLTIP;ショートカット: <b>%shortcut(toolpanel.tab_exposure)%</b>
+MAIN_TAB_EXPOSURE_TOOLTIP;ショートカットキー: <b>%shortcut(toolpanel.tab_exposure)%</b>
 MAIN_TAB_FAVORITES;お気に入り
-MAIN_TAB_FAVORITES_TOOLTIP;ショートカット: <b>%shortcut(toolpanel.tab_favorites)%</b>
+MAIN_TAB_FAVORITES_TOOLTIP;ショートカットキー: <b>%shortcut(toolpanel.tab_favorites)%</b>
 MAIN_TAB_FILTER;絞り込み
 MAIN_TAB_INSPECT;画像確認
-MAIN_TAB_INSPECT_TOOLTIP;画像確認画面に切替.\nショートカット: <b>%shortcut(filepanel.toggle_right_notebook)%</b>
+MAIN_TAB_INSPECT_TOOLTIP;画像確認画面に切替.\nショートカットキー: <b>%shortcut(filepanel.toggle_right_notebook)%</b>
 MAIN_TAB_IPTC;IPTC
 MAIN_TAB_LOCAL;ローカル編集
-MAIN_TAB_LOCAL_TOOLTIP;ショートカット: <b>%shortcut(toolpanel.tab_local)%</b>
+MAIN_TAB_LOCAL_TOOLTIP;ショートカットキー: <b>%shortcut(toolpanel.tab_local)%</b>
 MAIN_TAB_METADATA;メタデータ
-MAIN_TAB_METADATA_TOOLTIP;ショートカット: <b>%shortcut(toolpanel.tab_metadata)%</b>
+MAIN_TAB_METADATA_TOOLTIP;ショートカットキー: <b>%shortcut(toolpanel.tab_metadata)%</b>
 MAIN_TAB_RAW;raw
-MAIN_TAB_RAW_TOOLTIP;ショートカット: <b>%shortcut(toolpanel.tab_raw)%</b>
+MAIN_TAB_RAW_TOOLTIP;ショートカットキー: <b>%shortcut(toolpanel.tab_raw)%</b>
 MAIN_TAB_TRANSFORM;変形
-MAIN_TAB_TRANSFORM_TOOLTIP;ショートカット: <b>%shortcut(toolpanel.tab_transform)%</b>
-MAIN_TOOLTIP_BACKCOLOR0;プレビューの背景色を指定します: <b>テーマに基づく</b>\nショートカット: <b>%shortcut(editor.toggle_preview_background)%</b>
+MAIN_TAB_TRANSFORM_TOOLTIP;ショートカットキー: <b>%shortcut(toolpanel.tab_transform)%</b>
+MAIN_TOOLTIP_BACKCOLOR0;プレビューの背景色を指定します: <b>テーマに基づく</b>\nショートカットキー: <b>%shortcut(editor.toggle_preview_background)%</b>
 MAIN_TOOLTIP_BACKCOLOR1;プレビューの背景色を指定します: <b>黒</b>\nショートカットt: <b>%shortcut(editor.toggle_preview_background)%</b>
-MAIN_TOOLTIP_BACKCOLOR2;プレビューの背景色を指定します: <b>白</b>\nショートカット: <b>%shortcut(editor.toggle_preview_background)%</b>
-MAIN_TOOLTIP_BACKCOLOR3;プレビューの背景色を指定します: <b>中間のグレー</b>\nショートカット: <b>%shortcut(editor.toggle_preview_background)%</b>
+MAIN_TOOLTIP_BACKCOLOR2;プレビューの背景色を指定します: <b>白</b>\nショートカットキー: <b>%shortcut(editor.toggle_preview_background)%</b>
+MAIN_TOOLTIP_BACKCOLOR3;プレビューの背景色を指定します: <b>中間のグレー</b>\nショートカットキー: <b>%shortcut(editor.toggle_preview_background)%</b>
 MAIN_TOOLTIP_BEFOREAFTERLOCK;<b>固定</b> / <b>固定解除</b> - <b>補正前</b> の表示設定\n\n<b>固定</b>: <b>補正前</b>をそのまま表示し変更されません\n<b>固定解除</b>: <b>補正前</b>表示は<b>補正後</b>表示と連動します
-MAIN_TOOLTIP_FALSECOLORS;着色による露光量表示の切替.\nショートカット: <b>%shortcut(editor.toggle_false_colors)%</b>\n\n凡例 (IRE指数の範囲) :\n%1
+MAIN_TOOLTIP_FALSECOLORS;着色による露光量表示の切替.\nショートカットキー: <b>%shortcut(editor.toggle_false_colors)%</b>\n\n凡例 (IRE指数の範囲) :\n%1
 MAIN_TOOLTIP_GRIDOVERLAY;グリッド オーバーレイの切替
-MAIN_TOOLTIP_HIDEHP;左パネル 表示/非表示 (履歴含む)\nショートカット:  <b>%shortcut(editor.toggle_history_panel)%</b>
-MAIN_TOOLTIP_INDCLIPPEDH;ハイライト･クリッピング領域の表示\nショートカット: <b>%shortcut(editor.toggle_highlight_clipping)%</b>
-MAIN_TOOLTIP_INDCLIPPEDS;シャドウ･クリッピング領域の表示\nショートカット: <b>%shortcut(editor.toggle_shadow_clipping)%</b>
-MAIN_TOOLTIP_PREVIEWB;<b>ブルー チャンネル</b>表示\nショートカット: <b>%shortcut(editor.toggle_blue_preview)%</b>
-MAIN_TOOLTIP_PREVIEWFOCUSMASK;<b>フォーカス･マスク</b>表示\nショートカット: <b>%shortcut(editor.toggle_focus_mask)%</b>\n\n浅い被写界深度 低ノイズ 高ズームならより正確に表示\n\nノイズの多い画像に対しては 検出精度を向上させるため10から30%縮小して評価します\n\nフォーカス･マスクをオンにすると表示に時間が掛かります
-MAIN_TOOLTIP_PREVIEWG;<b>グリーン チャンネル</b>表示\nショートカット: <b>%shortcut(editor.toggle_green_preview)%</b>
-MAIN_TOOLTIP_PREVIEWL;<b>輝度</b>表示\nショートカット: <b>%shortcut(editor.toggle_luminosity_preview)%</b>\n\n0.299*R + 0.587*G + 0.114*B
-MAIN_TOOLTIP_PREVIEWR;<b>レッド チャンネル</b>表示\nショートカット: <b>%shortcut(editor.toggle_red_preview)%</b>
-MAIN_TOOLTIP_PREVIEWSHARPMASK;プレビューで見る<b>シャープニング機能のコントラストマスク</b>\nショートカット: <b>%shortcut(editor.toggle_sharpening_mask)%</b>\n\nこの機能が使えるのはシャープニング機能が有効で 画像が100％以上に拡大されている場合だけ
-MAIN_TOOLTIP_QINFO;画像の情報\nショートカット: <b>%shortcut(editor.toggle_info)%</b>
-MAIN_TOOLTIP_SHOWHIDELP1;表示/非表示 左パネル\nショートカット: <b>%shortcut(editor.toggle_history_panel)%</b>
-MAIN_TOOLTIP_SHOWHIDERP1;表示/非表示 右パネル\nショートカット: <b>%shortcut(editor.toggle_right_panel)%</b>
-MAIN_TOOLTIP_SHOWHIDETP1;表示/非表示 フィルムストリップパネル\nショートカット: <b>%shortcut(editor.toggle_top_panel)%</b>
+MAIN_TOOLTIP_HIDEHP;左パネル 表示/非表示 (履歴含む)\nショートカットキー:  <b>%shortcut(editor.toggle_history_panel)%</b>
+MAIN_TOOLTIP_INDCLIPPEDH;ハイライト･クリッピング領域の表示\nショートカットキー: <b>%shortcut(editor.toggle_highlight_clipping)%</b>
+MAIN_TOOLTIP_INDCLIPPEDS;シャドウ･クリッピング領域の表示\nショートカットキー: <b>%shortcut(editor.toggle_shadow_clipping)%</b>
+MAIN_TOOLTIP_PREVIEWB;<b>ブルー チャンネル</b>表示\nショートカットキー: <b>%shortcut(editor.toggle_blue_preview)%</b>
+MAIN_TOOLTIP_PREVIEWFOCUSMASK;<b>フォーカス･マスク</b>表示\nショートカットキー: <b>%shortcut(editor.toggle_focus_mask)%</b>\n\n浅い被写界深度 低ノイズ 高ズームならより正確に表示\n\nノイズの多い画像に対しては 検出精度を向上させるため10から30%縮小して評価します\n\nフォーカス･マスクをオンにすると表示に時間が掛かります
+MAIN_TOOLTIP_PREVIEWG;<b>グリーン チャンネル</b>表示\nショートカットキー: <b>%shortcut(editor.toggle_green_preview)%</b>
+MAIN_TOOLTIP_PREVIEWL;<b>輝度</b>表示\nショートカットキー: <b>%shortcut(editor.toggle_luminosity_preview)%</b>\n\n0.299*R + 0.587*G + 0.114*B
+MAIN_TOOLTIP_PREVIEWR;<b>レッド チャンネル</b>表示\nショートカットキー: <b>%shortcut(editor.toggle_red_preview)%</b>
+MAIN_TOOLTIP_PREVIEWSHARPMASK;プレビューで見る<b>シャープニング機能のコントラストマスク</b>\nショートカットキー: <b>%shortcut(editor.toggle_sharpening_mask)%</b>\n\nこの機能が使えるのはシャープニング機能が有効で 画像が100％以上に拡大されている場合だけ
+MAIN_TOOLTIP_QINFO;画像の情報\nショートカットキー: <b>%shortcut(editor.toggle_info)%</b>
+MAIN_TOOLTIP_SHOWHIDELP1;表示/非表示 左パネル\nショートカットキー: <b>%shortcut(editor.toggle_history_panel)%</b>
+MAIN_TOOLTIP_SHOWHIDERP1;表示/非表示 右パネル\nショートカットキー: <b>%shortcut(editor.toggle_right_panel)%</b>
+MAIN_TOOLTIP_SHOWHIDETP1;表示/非表示 フィルムストリップパネル\nショートカットキー: <b>%shortcut(editor.toggle_top_panel)%</b>
 MAIN_TOOLTIP_THRESHOLD;閾値
-MAIN_TOOLTIP_TOGGLE;<b>補正前</b>/<b>補正後</b> 切り替え\nショートカット: <b>%shortcut(editor.toggle_before_after)%</b>
+MAIN_TOOLTIP_TOGGLE;<b>補正前</b>/<b>補正後</b> 切り替え\nショートカットキー: <b>%shortcut(editor.toggle_before_after)%</b>
 METADATA_LOAD_ERROR;エラー %1 からメタデータ読込に失敗: %2
 METADATA_SAVE_ERROR;エラー %1 にメタデータ書込に失敗: %2
 MONITOR_PROFILE_SYSTEM;システムのデフォルト
@@ -1247,15 +1256,15 @@ PREFERENCES_SHORTCUTS_MOUSEMOD_TIP;スライダーのリセット 即時出力 �
 PREFERENCES_SHORTCUTS_OVERLAP;<b>%1</b> キーは <b>%2</b>にも使われています\n\n両方とも同時に有効化できますが 再度押すと一方しか反応しません 両方とも保持しますか または前の設定を削除しますか?
 PREFERENCES_SHORTCUTS_PRESS;押して新ショートカット作成
 PREFERENCES_SHORTCUTS_REASSIGN;割当て直す
-PREFERENCES_SHORTCUTS_PRIMARY;ショートカットのプライマリ キーの変更
-PREFERENCES_SHORTCUTS_PRIMARY_TIP;ショートカットにおけるプライマリ キーの意味: すべてのショートカットで必ず使われるキーです (例: Ctrl+S, Ctrl+Z...). ART では Ctrl キーがプライマリとして従来から使われてきました. macOS ではその代わりに Cmd キーが それ以外では Windows キーが選べます マウスは OS ごと固有の動作になります
+PREFERENCES_SHORTCUTS_PRIMARY;ショートカットキーのプライマリキーの変更
+PREFERENCES_SHORTCUTS_PRIMARY_TIP;ショートカットキーにおけるプライマリキーの意味: すべてのショートカットキーで必ず使われるキーです (例: Ctrl+S, Ctrl+Z...). ART では Ctrl キーがプライマリとして従来から使われてきました. macOS ではその代わりに Cmd キーが それ以外では Windows キーが選べます マウスは OS ごと固有の動作になります
 PREFERENCES_SHORTCUTS_RESETALL;全リセット
-PREFERENCES_SHORTCUTS_SYSCLASH;<b>%1</b> (%2) はシステムショートカットです\n\nシステムショートカットは ART の設定より優先されます どうしますか?
-PREFERENCES_SHORTCUTS_SYSTEM;<b>%1</b> はシステムショートカットです\n\nシステムショートカットは ART の設定より優先されます (システムキーボード設定を参照してください) それでも割当てますか?
-PREFERENCES_SHORTCUTS_SYSTEMNOTE;<b>%1</b> はシステムショートカットであるのにご注意ください: システムショートカットは ART の設定より優先されます
+PREFERENCES_SHORTCUTS_SYSCLASH;<b>%1</b> (%2) はシステムショートカットキーです\n\nシステムショートカットキーは ART の設定より優先されます どうしますか?
+PREFERENCES_SHORTCUTS_SYSTEM;<b>%1</b> はシステムショートカットキーです\n\nシステムショートカットキーは ART の設定より優先されます (システムキーボード設定を参照してください) それでも割当てますか?
+PREFERENCES_SHORTCUTS_SYSTEMNOTE;<b>%1</b> はシステムショートカットキーであるのにご注意ください: システムショートカットキーは ART の設定より優先されます
 PREFERENCES_SHORTCUTS_SEARCH;動作とキーを検索
-PREFERENCES_SHORTCUTS_RESTART;ショートカット設定は次に ART を再起動すると有効になります 変更点は太字で表示されます
-PREFERENCES_SHORTCUTS_SAVEERROR;ショートカット設定は保存できませんでした:\n%1
+PREFERENCES_SHORTCUTS_RESTART;ショートカットキー設定は次に ART を再起動すると有効になります 変更点は太字で表示されます
+PREFERENCES_SHORTCUTS_SAVEERROR;ショートカットキー設定は保存できませんでした:\n%1
 PREFERENCES_SHOWBASICEXIF;基本Exif情報を表示
 PREFERENCES_SHOWDATETIME;日付表示
 PREFERENCES_SHOWEXPOSURECOMPENSATION;露出補正追加
@@ -1281,7 +1290,7 @@ PREFERENCES_TAB_FASTEXPORT;高速エクスポート
 PREFERENCES_TAB_GENERAL;一般
 PREFERENCES_TAB_IMPROC;画像処理
 PREFERENCES_TAB_PERFORMANCE;パフォーマンス
-PREFERENCES_TAB_SHORTCUTS;キーボード ショートカット
+PREFERENCES_TAB_SHORTCUTS;ショートカットキー
 PREFERENCES_TAB_SOUND;サウンド
 PREFERENCES_THUMBNAIL_DELAY_UPDATE;ディレクトリを開く際 サムネイル画像の更新を遅らせる
 PREFERENCES_THUMBNAIL_LAZY_CACHING;サムネイル画像の粗いキャッシュを作る (Lazy caching)
@@ -1361,7 +1370,7 @@ QUEUE_LOCATION_FOLDER;フォルダに保存
 QUEUE_LOCATION_TEMPLATE;テンプレートを使う
 QUEUE_LOCATION_TEMPLATE_TOOLTIP;元の写真の場所、評価、ゴミ箱内かどうか、またはキュー内の位置に基づいて出力場所を指定します。\n\n例えば次のパス名を使う場合...:\n<b>/home/tom/photos/2010-10-31/photo1.raw</b>\n書式設定文字列の意味は次のとおりです:\n<b>%d4</b> = <i>home</i>\n<b>%d3</b> = <i >tom</i>\n<b>%d2</b> = <i>photos</i>\n<b>%d1</b> = <i>2010-10-31</i> \n<b>%f</b> = <i>photo1</i>\n<b>%p1</b> = <i>/home/tom/photos/2010-10-31/</i>\n<b>%p2</b> = <i>/home/tom/photos/</i>\n<b>%p3</b> = <i>/home/tom/</i>\n<b>%p4</b> = <i>/home/</i>\n\n<b>%r</b> は写真の評価に置き換えられます。写真に評価がない場合は、「<i>0</i>」が使用されます。写真がゴミ箱にある場合は、「<i>x</i>」が使われます。\n\n<b>%s1</b>, ..., <b>%s9</b> はキューが開始されたときのキュー内の写真の最初の位置に置き換えられます。数値は桁数を意味します。 例えば<b>%s3</b> の結果は「<i>001</i>」になります。\n\n<b>%n</b> は、現在適用されているスナップショットの名前に置き換えられます。スナップショットが存在しない場合、またはスナップショットが選択されている場合は、空の文字列が使用されます。 <b>%n</b> の代わりに <b>%u</b> を使用すると、スナップショット名のスペースをアンダースコアに置き換えることができます。\n\n出力イメージを元のイメージと一緒に保存する場合は、次のように書きます:\n<b>%p1/%f</b>\n\nソース写真のフォルダ内にある '<i>converted</i>' という名前のフォルダに出力画像を保存する場合は、次のように書きます:\n<b>%p1/converted/%f</b>\n\n出力イメージを \n'<i>/home/tom/photos/converted/2010-10-31</i>' に保存する場合、次のように書きます:\n<b>%p2/converted/%d1/%f</b>
 QUEUE_LOCATION_TITLE;出力の場所
-QUEUE_STARTSTOP_TOOLTIP;キューにある画像の現像を始める 或いは中止する\n\nショートカット: <b>%shortcut(queue.start_stop)%</b>
+QUEUE_STARTSTOP_TOOLTIP;キューにある画像の現像を始める 或いは中止する\n\nショートカットキー: <b>%shortcut(queue.start_stop)%</b>
 RENAME_DIALOG_BASEDIR;基本ディレクトリ
 RENAME_DIALOG_PATTERN;ファイル名のパターン
 RENAME_DIALOG_PATTERN_TIP;元の写真やメタデータ名に基づき出力名を指定して下さい.\n\n形式を指定する文字列の意味は以下の通りです:\n<b>%f</b>: 拡張子のないファイル名\n<b>%e</b>: 拡張子\n<b>%#</b>: ファイル名と付加番号\n<b>%C</b>: カメラ名 (メーカー及モデル)\n<b>%M</b>: カメラブランド\n<b>%N</b>: カメラモデル\n<b>%Y</b>: 写真の年 (4桁)\n<b>%y</b>: 写真の年 (2桁)\n<b>%m</b>: 写真の月 (数字)\n<b>%b</b>: 写真の月 (英略称)\n<b>%B</b>: 写真の月 (英フルネーム)\n<b>%d</b>: 写真の日付 (数字)\n<b>%a</b>: 写真の日付 (英略称)\n<b>%A</b>: 写真の日付 (英フルネーム)\n<b>%n1</b> to <b>%n9</b>: 増分値の桁指定 (例: <b>%n2</b> は <i>01</i> となる)\n<b>%I</b>: ISO感度\n<b>%L</b>: レンズ名\n<b>%F</b>: レンズ絞り (F番号)\n<b>%l</b>: 焦点距離\n<b>%E</b>: 露出補正量 (compensation)\n<b>%s</b>: シャッター速度\n<b>%r</b>: 写真の評価\n<b>%T[<i>タグ名</i>]</b>: メタデータタグの内容 <i>タグ名</i> (無効な文字は '_' で代替)\n<b>%%</b>: '%' 文字.
@@ -1419,13 +1428,13 @@ THRESHOLDSELECTOR_HINT;個々のコントロールポイントを移動するに
 THRESHOLDSELECTOR_T;上
 THRESHOLDSELECTOR_TL;上-左
 THRESHOLDSELECTOR_TR;上-右
-TOOL_SHORTCUT_HELP_HEADER;ツールショートカット:\n(所定のキーを押したままスライダーを +/- で調節するか マウスホイールで調節する)\n
+TOOL_SHORTCUT_HELP_HEADER;ツールショートカットキー:\n(所定のキーを押したままスライダーを +/- で調節するか マウスホイールで調節する)\n
 TOOLBAR_TOOLTIP_COLORPICKER;ロック式カラーピッカー\n\n有効にすると:\nプレビュー画像上でマウスを左クリックするとカラーピッカーが追加されます. \n左のボタンを押しながらマウスを動かすとカラーピッカーも移動します\nカラーピッカーを削除する時はマウスを右クリックします\nカラーピッカー全てを削除する場合は Shiftボタンを押しながらマウスを右クリックします\nカラーピッカーのマーク以外の部分でマウスを右クリックすれば ハンドツールに戻ります
-TOOLBAR_TOOLTIP_CROP;切り抜き範囲選択\nショートカット:  <b>%shortcut(toolbar.crop)%</b>\n切抜き範囲の移動は<b>マウスでドラッグ</b>する\n切抜き範囲の変更は範囲の境界線を動かす
-TOOLBAR_TOOLTIP_HAND;手の平ツール\nショートカット:  <b>%shortcut(toolbar.hand)%</b>
-TOOLBAR_TOOLTIP_PERSPECTIVE;<b>遠近歪み補正</b>.\nショートカット: <b>%shortcut(toolbar.perspective)%</b>\n\n遠近歪みを補正するコントロールラインを編集する.
-TOOLBAR_TOOLTIP_STRAIGHTEN;<b>直線選択</b> / <b>角度補正</b>\nショートカット: <b>%shortcut(toolbar.straighten)%</b>\nプレビュー画像上にガイド線を描画し 垂直または水平方向を指示します. 回転角度は ガイド線の隣に表示されます. 回転の中心は プレビュー画像の中心です
-TOOLBAR_TOOLTIP_WB;スポット･ホワイトバランス\nショートカット:  <b>%shortcut(toolbar.white_balance_picker)%</b>
+TOOLBAR_TOOLTIP_CROP;切り抜き範囲選択\nショートカットキー:  <b>%shortcut(toolbar.crop)%</b>\n切抜き範囲の移動は<b>マウスでドラッグ</b>する\n切抜き範囲の変更は範囲の境界線を動かす
+TOOLBAR_TOOLTIP_HAND;手の平ツール\nショートカットキー:  <b>%shortcut(toolbar.hand)%</b>
+TOOLBAR_TOOLTIP_PERSPECTIVE;<b>遠近歪み補正</b>.\nショートカットキー: <b>%shortcut(toolbar.perspective)%</b>\n\n遠近歪みを補正するコントロールラインを編集する.
+TOOLBAR_TOOLTIP_STRAIGHTEN;<b>直線選択</b> / <b>角度補正</b>\nショートカットキー: <b>%shortcut(toolbar.straighten)%</b>\nプレビュー画像上にガイド線を描画し 垂直または水平方向を指示します. 回転角度は ガイド線の隣に表示されます. 回転の中心は プレビュー画像の中心です
+TOOLBAR_TOOLTIP_WB;スポット･ホワイトバランス\nショートカットキー:  <b>%shortcut(toolbar.white_balance_picker)%</b>
 TP_DRCOMPRESSION_AMOUNT;量
 TP_DRCOMPRESSION_LABEL;ダイナミックレンジ圧縮
 TP_DRCOMPRESSION_SATCONTROL;彩度 (Saturation) コントロール
@@ -1487,8 +1496,8 @@ TP_CHMIXER_PRIMARY_B;ブルー原色
 TP_CHMIXER_MODE_RGB_MATRIX;RGBマトリックス
 TP_CHMIXER_MODE_PRIMARIES_CHROMA;原色 (Primaries) 補正
 TP_COARSETRAF_TOOLTIP_HFLIP;左右反転
-TP_COARSETRAF_TOOLTIP_ROTLEFT;90度左回転\nショートカット: <b>%shortcut(editor.rotate_left)%</b>
-TP_COARSETRAF_TOOLTIP_ROTRIGHT;90度右回転\nショートカット: <b>%shortcut(editor.rotate_right)%</b>
+TP_COARSETRAF_TOOLTIP_ROTLEFT;90度左回転\nショートカットキー: <b>%shortcut(editor.rotate_left)%</b>
+TP_COARSETRAF_TOOLTIP_ROTRIGHT;90度右回転\nショートカットキー: <b>%shortcut(editor.rotate_right)%</b>
 TP_COARSETRAF_TOOLTIP_VFLIP;上下反転
 TP_COLORCORRECTION_ABVALUES;x=%1 y=%2
 TP_COLORCORRECTION_IN;入力
@@ -2123,10 +2132,10 @@ TP_WBALANCE_PRESET;カメラプリセット
 WARNING_INVALID_WB_TEMP_TINT;警告: 色温度または色合いが許容範囲を超えています
 ZOOMPANEL_100;-100%
 ZOOMPANEL_NEWCROPWINDOW;新規ディテール ウィンドウを開く
-ZOOMPANEL_ZOOM100;100%にズーム\nショートカット: <b>z</b>
-ZOOMPANEL_ZOOMFITSCREEN;画像全体を画面に合わせる\nショートカット: <b>f</b>
-ZOOMPANEL_ZOOMIN;ズームイン\nショートカット: <b>+</b>
-ZOOMPANEL_ZOOMOUT;ズームアウト\nショートカット: <b>-</b>
+ZOOMPANEL_ZOOM100;100%にズーム\nショートカットキー: <b>z</b>
+ZOOMPANEL_ZOOMFITSCREEN;画像全体を画面に合わせる\nショートカットキー: <b>f</b>
+ZOOMPANEL_ZOOMIN;ズームイン\nショートカットキー: <b>+</b>
+ZOOMPANEL_ZOOMOUT;ズームアウト\nショートカットキー: <b>-</b>
 HISTORY_MSG_GRAIN_COLOR;フィルムグレイン - モード
 TP_GRAIN_MODE;モード
 TP_GRAIN_COLOR;カラー

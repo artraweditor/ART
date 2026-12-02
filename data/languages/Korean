@@ -24,12 +24,18 @@
 #23 2026-06-10  Ohnishi, Yasuo, updates for 1.26.6
 #24 2026-10-07  Ohnishi, Yasuo, updates for 1.26.10
 #24 2026-11-04  Ohnishi, Yasuo, updates for 1.26.11
+#25 2026-12-02  Ohnishi, Yasuo, updates for 1.26.12
 ABOUT_TAB_BUILD;버전
 ABOUT_TAB_CREDITS;크레디트
 ABOUT_TAB_LICENSE;저작권
 ABOUT_TAB_RELEASENOTES;릴리스 노트
 ABOUT_TAB_SPLASH;Splash
 ADJUSTER_RESET_TO_DEFAULT;<b>클릭</b> - 초기 설정 값으로 리셋함\n<b>%mouse_primary%</b>+<b>클릭</b> - 마지막에 보존한 값으로 리셋함
+CTLSCRIPT_INFO_AUTHOR;작성자
+CTLSCRIPT_INFO_DESCRIPTION;스크립트 이름
+CTLSCRIPT_INFO_LICENSE;라이선스
+CTLSCRIPT_INFO_NA;N/A
+CTLSCRIPT_INFO_TOOLTIP;스크립트 설명
 CTL_SIGMOID;시그모이드 톤 매퍼
 CTL_SIGMOID_BASE_PRIMARIES;기본 원색
 CTL_SIGMOID_INSET;순색도 감쇠 (Attenuation)
@@ -89,6 +95,9 @@ ERROR_MSG_INVALID_PROFILE;잘 못한 프로파일 입니다: %1
 ERROR_MSG_INVALID_PSF;잘 못한 PSF 파일: %1
 ERROR_MSG_INVALID_LUT_PARAMS;이 LUT 매개변수는 잘못된 변수입니다 : %1
 ERROR_MSG_INVALID_WB;잘못된 화이트 밸런스 계수입니다.
+ERROR_MSG_INPUT_PROFILE;입력 프로파일 %1을(를) 불러올 수 없습니다. 대신 카메라 컬러 매트릭스를 사용하십시오.
+ERROR_MSG_INPUT_PROFILE_TRANSFORM;입력 프로파일 %1이(가) 유효하지 않습니다(색상 변환이 수행되지 않음). 대신 카메라 컬러 매트릭스를 사용하십시오.
+ERROR_MSG_CAMERA_PROFILE_TRANSFORM;카메라 프로파일을 통한 색상 변환을 수행할 수 없으므로 이미지가 변경되지 않습니다.
 EXIFFILTER_APERTURE;조리개 값
 EXIFFILTER_CAMERA;사진기
 EXIFFILTER_DATE;날짜/시간
