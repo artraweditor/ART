@@ -20,6 +20,7 @@
 // ART-dialogs: a small replacement for the subset of zenity that ART user
 // commands need, with the look of the main ART window.
 #include "dialogs.h"
+#include "macwindow.h"
 #include "theme.h"
 #include <cstdio>
 #include <cstdlib>
@@ -316,6 +317,7 @@ int main(int argc, char **argv)
     Gio::init();
     try {
         Gtk::Main kit(gargc, gargv);
+        art::dialogs::installNativeWindowFix();
         applyTheme(argv[0]);
 
         switch (args.kind) {

@@ -288,12 +288,14 @@ endif()
 # Create new executables targets. Each one is optional (ART_BUILD_GUI,
 # ART_BUILD_CLI): what is not built does not need its dependencies
 if(ART_BUILD_GUI)
-    add_executable(art ${EXTRA_SRC_NONCLI} ${NONCLISOURCEFILES})
+    add_executable(art ${EXTRA_SRC_NONCLI} ${NONCLISOURCEFILES}
+        dialogs/macwindow.cc)
     # zenity-like dialogs for user commands; deliberately independent of
     # art_engine
     add_executable(art-dialogs ${EXTRA_SRC_NONCLI}
         dialogs/main.cc
         dialogs/dialogs.cc
+        dialogs/macwindow.cc
         dialogs/theme.cc)
 endif()
 if(ART_BUILD_CLI)
@@ -410,8 +412,9 @@ if(ART_BUILD_GUI)
     endif()
 
     if(APPLE)
-        target_link_libraries(art PRIVATE "-framework ApplicationServices -framework Carbon -framework Foundation")
-        target_link_libraries(art-dialogs PRIVATE "-framework Foundation")
+        target_link_libraries(art PRIVATE "-framework ApplicationServices -framework Carbon -framework Foundation -framework AppKit")
+        target_link_libraries(art-dialogs PRIVATE "-framework Foundation -framework AppKit")
+        set_source_files_properties(dialogs/macwindow.cc PROPERTIES COMPILE_FLAGS "-x objective-c++")
     endif()
 endif()
 

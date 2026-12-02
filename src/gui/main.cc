@@ -59,6 +59,7 @@
 #endif
 
 #include <csignal>
+#include "dialogs/macwindow.h"
 #include <gio/gio.h>
 
 #ifdef WITH_MIMALLOC
@@ -826,6 +827,7 @@ int main(int argc, char **argv)
     gdk_threads_init();
     gtk_init(&argc, &argv); // use the "--g-fatal-warnings" command line flag to
                             // make warnings fatal
+    art::dialogs::installNativeWindowFix(); // macOS 27 transparent titlebars
     if ((!cmd_mode || cmd_start_ok) && fatalError.empty()) {
         // a pure remote-command client does not need it
         //
