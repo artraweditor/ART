@@ -574,13 +574,13 @@ void Crop::updateImpl(int todo)
             parent->ipf.rgb2out(stages_->final(), 0, 0, cropImg->getWidth(),
                                 cropImg->getHeight(), icm, !srgbOutput_);
 
-        int finalW = rqcropw;
+        int finalW = skips(rqcropw, skip);
 
         if (cropImg->getWidth() - leftBorder < finalW) {
             finalW = cropImg->getWidth() - leftBorder;
         }
 
-        int finalH = rqcroph;
+        int finalH = skips(rqcroph, skip);
 
         if (cropImg->getHeight() - upperBorder < finalH) {
             finalH = cropImg->getHeight() - upperBorder;
