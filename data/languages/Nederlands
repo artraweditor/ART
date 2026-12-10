@@ -52,6 +52,7 @@
 #50 29-09-2026 update naar ART v1.26.10, pm
 #51 06-10-2026 update naar ART v1.26.10.1, pm
 #52 03-11-2026 update naar ART v1.26.10.2, pm
+#53 09-12-2026 update naar ART v1.26.12, pm
 
 ABOUT_TAB_BUILD;Versie
 ABOUT_TAB_CREDITS;Credits
@@ -59,6 +60,11 @@ ABOUT_TAB_LICENSE;Licentie
 ABOUT_TAB_RELEASENOTES;Uitgave-opmerkingen
 ABOUT_TAB_SPLASH;Welkom
 ADJUSTER_RESET_TO_DEFAULT;<b>Klik</b> - terug naar standaardwaarde.\n<b>%mouse_primary%+klik</b> - terug naar laatst opgeslagen waarde.
+CTLSCRIPT_INFO_AUTHOR;Auteur
+CTLSCRIPT_INFO_DESCRIPTION;Beschrijving
+CTLSCRIPT_INFO_LICENSE;Licentie
+CTLSCRIPT_INFO_NA;N/B
+CTLSCRIPT_INFO_TOOLTIP;Toon informatie over het script
 CTL_SIGMOID;Sigmoid toonmapper
 CTL_SIGMOID_BASE_PRIMARIES;Primaire basiskleuren
 CTL_SIGMOID_INSET;Verzwakking
@@ -118,6 +124,9 @@ ERROR_MSG_INVALID_PROFILE;Ongeldig profiel: %1
 ERROR_MSG_INVALID_PSF;Ongeldig PSF-bestand: %1
 ERROR_MSG_INVALID_LUT_PARAMS;Ongeldige LUT-parameters voor: %1
 ERROR_MSG_INVALID_WB;Ongeldige witbalanswaarden
+ERROR_MSG_INPUT_PROFILE;Kan invoerprofiel %1 niet laden, in plaats daarvan wordt de kleurenmatrix van de camera gebruikt
+ERROR_MSG_INPUT_PROFILE_TRANSFORM;Kan invoerprofiel %1 niet laden (kan daar geen kleurenmatrix van creëren), in plaats daarvan wordt de kleurenmatrix van de camera gebruikt
+ERROR_MSG_CAMERA_PROFILE_TRANSFORM;Kan de kleurentransformatie van het cameraprofiel niet creëren, de afbeelding blijft ongeconverteerd
 EXIFFILTER_APERTURE;Diafragma
 EXIFFILTER_CAMERA;Camera
 EXIFFILTER_DATE;Datum
