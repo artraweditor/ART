@@ -1,14 +1,19 @@
 #00 Hungary - Hungarian
 #01 Developers should add translations to this file and then run the 'generateTranslationDiffs' Bash script to update other locales.
 #02 Translators please append a comment here with the current date and your name(s) as used in the RawTherapee/ART forum or Bitbucket page, e.g.:
-#03 2026-11-11 Bereczky Péter
-# ART version: 1.26.11
+#03 2026-12-10 Bereczky Péter
+# ART version: 1.26.12
 ABOUT_TAB_BUILD;Verzió
 ABOUT_TAB_CREDITS;Szerzők
 ABOUT_TAB_LICENSE;Licenc
 ABOUT_TAB_RELEASENOTES;Kiadási megjegyzések
 ABOUT_TAB_SPLASH;Splash
 ADJUSTER_RESET_TO_DEFAULT;<b>Kattintás</b> - visszaállítja az alapértelmezett értékre.\n<b>%mouse_primary%</b>+<b>kattintás</b> - visszaállítja az utoljára mentett értékre.
+CTLSCRIPT_INFO_AUTHOR;Szerző
+CTLSCRIPT_INFO_DESCRIPTION;Leírás
+CTLSCRIPT_INFO_LICENSE;Licenc
+CTLSCRIPT_INFO_NA;Nincs adat
+CTLSCRIPT_INFO_TOOLTIP;Információk megjelenítése a szkriptről
 CTL_SIGMOID;Szigmoid tónusleképező
 CTL_SIGMOID_BASE_PRIMARIES;Alap elsődlegesek
 CTL_SIGMOID_INSET;Csillapítás
@@ -71,6 +76,9 @@ ERROR_MSG_INVALID_PROFILE;Érvénytelen profil: %1
 ERROR_MSG_INVALID_PSF;Érvénytelen PSF fájl: %1
 ERROR_MSG_INVALID_LUT_PARAMS;Érvénytelen LUT paraméterek ehhez: %1
 ERROR_MSG_INVALID_WB;Érvénytelen fehéregyensúly együtthatók
+ERROR_MSG_INPUT_PROFILE;Nem sikerült betölteni a bemeneti profilt %1, helyette a fényképezőgép színmátrixa kerül alkalmazásra
+ERROR_MSG_INPUT_PROFILE_TRANSFORM;A bemeneti profil nem alkalmazható %1 (ebből nem hozható létre színtranszformáció), helyette a fényképezőgép színmátrixa kerül alkalmazásra
+ERROR_MSG_CAMERA_PROFILE_TRANSFORM;Nem sikerült a színtranszformáció a fényképezőgép-profillal, a kép konvertálatlan maradt
 EXIFFILTER_APERTURE;Rekeszérték
 EXIFFILTER_CAMERA;Fényképezőgép
 EXIFFILTER_DATE;Dátum
