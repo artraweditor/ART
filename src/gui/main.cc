@@ -56,6 +56,7 @@
 #else // WIN32
 #include "conio.h"
 #include <glibmm/thread.h>
+#include <windows.h>
 #endif
 
 #include <csignal>
@@ -354,7 +355,16 @@ public:
     ~PrivateBusGuard()
     {
         if (stop_ && pid_ > 1) {
+#ifdef WIN32
+            // no kill()/SIGTERM on Windows
+            HANDLE h = OpenProcess(PROCESS_TERMINATE, FALSE, (DWORD)pid_);
+            if (h) {
+                TerminateProcess(h, 0);
+                CloseHandle(h);
+            }
+#else
             kill(pid_, SIGTERM);
+#endif
         }
     }
 
