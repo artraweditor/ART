@@ -1505,6 +1505,11 @@ IPHONE19,7 FRONT ULTRA WIDE CAMERA
 LEICA SL3-P
 OM DIGITAL SOLUTIONS PEN
 SONY DSC-RX10M5
+
+Updated on Sat Dec 12 08:56:56 2026 (with Adobe DNG converter 19.0.0.2794):
+IPHONE19,4 BACK CAMERA
+IPHONE19,4 BACK ULTRA WIDE CAMERA
+NIKON Z 5 2C
 */
 {"camera_constants": [
     {
@@ -3660,6 +3665,14 @@ SONY DSC-RX10M5
         "dcraw_matrix" : [11387, -4790, -1293, -4838, 13471, 1447, -497, 1216, 5082]
     },
     {
+        "make_model" : "IPHONE19,4 BACK CAMERA",
+        "dcraw_matrix" : [10196, -3958, -1034, -4576, 13031, 1674, -824, 1648, 4883]
+    },
+    {
+        "make_model" : "IPHONE19,4 BACK ULTRA WIDE CAMERA",
+        "dcraw_matrix" : [10789, -3923, -1131, -3458, 11822, 1833, -193, 1660, 4776]
+    },
+    {
         "make_model" : "IPHONE19,7 BACK CAMERA",
         "dcraw_matrix" : [9964, -4368, -925, -3132, 11573, 1753, -161, 1066, 4823]
     },
@@ -4514,6 +4527,10 @@ SONY DSC-RX10M5
     {
         "make_model" : ["NIKON Z 5 2", "NIKON Z 5_2", "NIKON Z5_2"],
         "dcraw_matrix" : [9874, -3784, -823, -4728, 12673, 2286, -648, 1513, 6375]
+    },
+    {
+        "make_model" : "NIKON Z 5 2C",
+        "dcraw_matrix" : [11607, -4491, -977, -4522, 12460, 2304, -458, 1519, 7616]
     },
     {
         "make_model" : ["NIKON Z 50", "NIKON Z50"],
