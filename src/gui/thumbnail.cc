@@ -1575,6 +1575,13 @@ void Thumbnail::loadRating()
                 } else {
                     rating_.rank.value = art::engine::LIM(r, 0, 5);
                 }
+            } else if (pparamsValid && pparams.master.rank > 0) {
+                // no rating in the XMP sidecar, but the .arp has one: use it
+                // and write it to the XMP sidecar
+                rating_.rank.value = art::engine::LIM(pparams.master.rank, 0, 5);
+                rating_.trash.value = false;
+                rating_.trash.edited = true;
+                rating_.rank.edited = true;
             } else if (update_rating_xmp) {
                 rating_.trash.edited = true;
                 rating_.rank.edited = true;
@@ -1583,6 +1590,11 @@ void Thumbnail::loadRating()
             if (pos != xmp.end()) {
                 rating_.color.value =
                     art::engine::FramesData::xmp_label2color(pos->toString());
+            } else if (pparamsValid && pparams.master.colorlabel > 0) {
+                // same for the colour label
+                rating_.color.value =
+                    art::engine::LIM(pparams.master.colorlabel, 0, 5);
+                rating_.color.edited = true;
             } else if (update_color_xmp) {
                 rating_.color.edited = true;
             }
