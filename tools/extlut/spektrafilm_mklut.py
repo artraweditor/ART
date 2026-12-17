@@ -486,7 +486,8 @@ class RustBackend:
             'settings': {
                 'use_enlarger_lut': False,
                 'use_scanner_lut': False,
-                'rgb_to_raw_method': 'mallett2019' if srgb else 'hanatos2025',
+                'rgb_to_raw_method':
+                'mallett2019' if srgb else 'athanor2026beta2',
             },
         }
 
