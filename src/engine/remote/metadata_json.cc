@@ -77,7 +77,11 @@ json::Value numeric_value(const Exiv2::Exifdatum &d, size_t n)
         return json::Value(double(d.toFloat(n)));
     }
     default:
+#if EXIV2_TEST_VERSION(0, 28, 0)
         return json::Value(static_cast<long long>(d.toInt64(n)));
+#else
+        return json::Value(static_cast<long long>(d.toLong(n)));
+#endif
     }
 }
 
