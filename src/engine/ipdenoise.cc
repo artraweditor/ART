@@ -108,7 +108,10 @@ float MadRgb(float *DataList, const int datalen)
     int i;
 
     for (i = 0; i < datalen; ++i) {
-        histo[min(65535, static_cast<int>(abs(DataList[i])))]++;
+        // Compare the magnitude before converting to int so out-of-range and
+        // non-finite coefficients use the last bin.
+        const float a = std::fabs(DataList[i]);
+        histo[a < 65535.f ? static_cast<int>(a) : 65535]++;
     }
 
     // find median of histogram
