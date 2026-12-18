@@ -321,9 +321,12 @@ int ClutComboBox::ClutModel::parseDir(const std::vector<Glib::ustring> &paths)
     bool aborted = false;
 
     // append a CLUT file under the given row (empty = top level), if it is
-    // of a supported kind
+    // of a supported kind. CTL scripts whose name starts with '_' are helper
+    // modules, not film simulations: skip them unless explicitly listed in
+    // an ARTlist.txt (same rule as the Color Correction LUT list)
     const auto addFile = [&](const Glib::ustring &entry,
-                             const Gtk::TreeModel::Row &row) {
+                             const Gtk::TreeModel::Row &row,
+                             bool listed = false) {
         auto extension = getExtension(entry).casefold();
         if (extension.compare("tif") != 0 && extension.compare("png") != 0) {
 #ifdef ART_USE_OCIO
@@ -335,6 +338,12 @@ int ClutComboBox::ClutModel::parseDir(const std::vector<Glib::ustring> &paths)
 #endif // ART_USE_CTL
                     return;
         }
+#ifdef ART_USE_CTL
+        if (!listed && extension == "ctl" &&
+            Glib::path_get_basename(entry).compare(0, 1, "_") == 0) {
+            return;
+        }
+#endif // ART_USE_CTL
 
         auto label = CLUTStore::getClutDisplayName(entry);
         if (!label.ok()) {
@@ -533,7 +542,7 @@ int ClutComboBox::ClutModel::parseDir(const std::vector<Glib::ustring> &paths)
                             row = ensure_group(line.substr(0, pos));
                         }
                     }
-                    addFile(full, row);
+                    addFile(full, row, true);
                     if (aborted) {
                         m_model->clear();
                         return 0;
