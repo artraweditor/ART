@@ -459,7 +459,12 @@ class RustBackend:
                 'unsharp_mask': [0.0, 0.0],
             },
             'film_render': {
-                'density_curve_gamma': opts.film_gamma,
+                # negs replaced density_curve_gamma with density_curves_morph
+                # (and silently ignores unknown keys)
+                'density_curves_morph': {
+                    'active': opts.film_gamma != 1.0,
+                    'gamma_factor': opts.film_gamma,
+                },
                 'grain': {'active': False},
                 'halation': {'active': False},
                 'glare': {'active': False},
@@ -470,7 +475,10 @@ class RustBackend:
                 },
             },
             'print_render': {
-                'density_curve_gamma': opts.print_gamma,
+                'density_curves_morph': {
+                    'active': opts.print_gamma != 1.0,
+                    'gamma_factor': opts.print_gamma,
+                },
                 'glare': {'active': False},
             },
             'io': {
