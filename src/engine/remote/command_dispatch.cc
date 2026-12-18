@@ -26,6 +26,8 @@
 #include "../utils/version.h"
 #include "../../gui/options.h"
 #include <algorithm>
+#include <cerrno>
+#include <climits>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -75,12 +77,17 @@ bool take_option(Args &args, const Glib::ustring &name, Glib::ustring &value)
 
 bool parse_int(const Glib::ustring &s, int &out)
 {
-    char *end = nullptr;
-    long v = strtol(s.c_str(), &end, 10);
-    if (s.empty() || *end) {
+    if (s.empty()) {
         return false;
     }
-    out = int(v);
+    char *end = nullptr;
+    errno = 0;
+    long v = std::strtol(s.c_str(), &end, 10);
+    if (end == s.c_str() || *end || errno == ERANGE ||
+        v < INT_MIN || v > INT_MAX) {
+        return false;
+    }
+    out = static_cast<int>(v);
     return true;
 }
 
