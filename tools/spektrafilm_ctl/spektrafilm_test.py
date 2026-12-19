@@ -88,6 +88,10 @@ def run_negs(data, rgb, opts, tmp):
         p = raw if k == 'out' else os.path.join(tmp, k + '.bin')
         if os.path.exists(p):
             out[k] = numpy.fromfile(p, dtype=numpy.float64).reshape(-1, 3)[:n]
+    if o.output_gamut and 'out' in out:
+        # negs writes the output colourspace the compression targets
+        g = data.gamut_compressor(o.output_gamut)
+        out['out'] = out['out'] @ g.to_bt2020.T
     return out
 
 
@@ -111,6 +115,24 @@ CASES = [
      'film_gamma': 0.8, 'print_gamma': 1.2, 'dir_amount': 0},
     {'film': 'kodak_portra_160', 'paper': 'kodak_ektacolor_edge',
      'preflash_exposure': 0.05, 'preflash_y_shift': 5, 'ev': -1},
+    {'film': 'kodak_ektar_100', 'paper': 'kodak_ektacolor_edge',
+     'output_gamut': 'sRGB'},
+    {'film': 'kodak_vision3_250d', 'paper': 'kodak_2383', 'ev': 1,
+     'output_gamut': 'Display P3'},
+    {'film': 'fujifilm_velvia_100', 'paper': None,
+     'output_gamut': 'ITU-R BT.2020'},
+    # black and white
+    {'film': 'ilford_hp5_plus', 'paper': 'ilford_mgrc_deluxe_grade2'},
+    {'film': 'kodak_trix', 'paper': None},
+    {'film': 'kodak_doublex', 'paper': 'kodak_2302', 'dir_amount': 1.5},
+    {'film': 'kodak_tmax_100', 'paper': 'ilford_mgrc_deluxe_grade2',
+     'film_gamma': 1.2, 'print_gamma': 0.9},
+    {'film': 'kodak_trix400_d76_8min', 'paper': 'kodak_endura_premier'},
+    {'film': 'kodak_portra_400', 'paper': 'ilford_mgrc_deluxe_grade2'},
+    {'film': 'ilford_delta_3200', 'paper': None, 'ev': 1},
+    {'film': 'fujifilm_acros_100_ii', 'paper': 'kodak_2302',
+     'output_gamut': 'sRGB', 'preflash_exposure': 0.03},
+    {'film': 'ilford_fp4_plus', 'paper': 'fujifilm_crystal_archive_typeii'},
 ]
 
 
@@ -149,6 +171,7 @@ void main(input varying float rIn, input varying float gIn,
           input uniform float film = 0, input uniform float paper = 0,
           input uniform float input_gain = 0,
           input uniform float output_black_offset = 0,
+          input uniform float output_gamut = 0,
           input uniform float camera_expcomp = 0,
           input uniform float print_exposure = 1,
           input uniform float auto_ym_shifts = 0,
@@ -163,8 +186,9 @@ void main(input varying float rIn, input varying float gIn,
 {
     int f = film;
     int p = paper;
+    int g = output_gamut;
     ART_main(rIn, gIn, bIn, rOut, gOut, bOut, f, p, input_gain,
-             output_black_offset, camera_expcomp, print_exposure,
+             output_black_offset, g, camera_expcomp, print_exposure,
              auto_ym_shifts != 0, y_shift, m_shift, dir_couplers_amount,
              film_gamma, print_gamma, preflash_exposure, preflash_y_shift,
              preflash_m_shift);
@@ -218,7 +242,10 @@ def run_ctl(script, rgb, opts, films, papers, tmp):
     cmd = ['ctlrender', '-force', '-ctl', script]
     vals = {'film': films.index(o.film),
             'paper': len(papers) if o.paper is None else papers.index(o.paper),
-            'auto_ym_shifts': 1 if o.auto_ym_shifts else 0}
+            'auto_ym_shifts': 1 if o.auto_ym_shifts else 0,
+            # combo index: 0 is off
+            'output_gamut': (0 if o.output_gamut is None else
+                             1 + sm.GAMUT_TARGETS.index(o.output_gamut))}
     for k, v in CTL_PARAMS.items():
         vals[v] = getattr(o, k)
     for k, v in vals.items():
@@ -248,6 +275,13 @@ CTL_CASES = CASES + [
      'dir_amount': 0.5},
     {'film': 'kodak_portra_800_push2', 'paper': 'kodak_endura_premier',
      'input_gain': 0.7, 'output_black_offset': 0.2},
+    {'film': 'kodak_portra_400', 'paper': 'kodak_portra_endura',
+     'auto_ym_shifts': True, 'output_gamut': 'sRGB',
+     'output_black_offset': 0.1},
+    {'film': 'ilford_hp5_plus', 'paper': 'kodak_portra_endura',
+     'auto_ym_shifts': True},
+    {'film': 'kodak_gold_200', 'paper': 'ilford_mgrc_deluxe_grade2',
+     'auto_ym_shifts': True, 'print_exposure': 1.3},
 ]
 
 

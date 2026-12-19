@@ -13,6 +13,8 @@ import os
 import re
 import sys
 
+import numpy
+
 NUM = r'[-+]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?'
 
 
@@ -81,6 +83,20 @@ def main():
     spectral = read(root, 'crates/spektrafilm-math/src/spectral.rs')
     enlarger = read(root, 'crates/spektrafilm-core/src/enlarger.rs')
     csdata = read(root, 'crates/spektrafilm-math/src/colorspace_data.rs')
+    gamut = read(root, 'crates/spektrafilm-core/src/gamut_compression.rs')
+    params = read(root, 'crates/spektrafilm-core/src/params.rs')
+
+    def f32(v):
+        # the knees are f32 in negs, widened to f64 where they are used
+        return float(numpy.float32(v))
+
+    def default_knee(name):
+        m = re.search(r'fn ' + name + r'\(\)[^{]*\{', params)
+        return [f32(v) for v in re.findall(NUM, block_after(params, m.end()))]
+
+    def int_const(src, name):
+        return int(re.search(r'const\s+' + name + r'\s*:\s*usize\s*=\s*(\d+)',
+                             src).group(1))
 
     res = {
         'source': 'extracted from the negs sources '
@@ -106,7 +122,26 @@ def main():
         'cat16': matrix(csdata, 'CAT16'),
         'cat16_inverse': matrix(csdata, 'CAT16_INVERSE'),
         'colourspaces': {
-            n: colourspace(csdata, n) for n in ['sRGB', 'ITU-R BT.2020']
+            n: colourspace(csdata, n)
+            for n in ['sRGB', 'Display P3', 'ITU-R BT.2020']
+        },
+        # output gamut compression (gamut_compression.rs, oklch)
+        'oklab': {
+            'xyz_to_lms': matrix(gamut, 'M1_XYZ_TO_LMS'),
+            'lms_to_xyz': matrix(gamut, 'M1_LMS_TO_XYZ'),
+            'lms_to_lab': matrix(gamut, 'M2_LMS_TO_LAB'),
+            'lab_to_lms': matrix(gamut, 'M2_LAB_TO_LMS'),
+        },
+        'gamut_compression': {
+            'n_l': int_const(gamut, 'N_L'),
+            'n_h': int_const(gamut, 'N_H'),
+            'n_bisect': int_const(gamut, 'N_BISECT'),
+            # Space::table_geometry for oklch: (l_min, l_max, chroma_upper)
+            'geometry': [float(v) for v in re.findall(NUM, re.search(
+                r'Space::Oklch \| Space::Oklrab\s*=>\s*\(([^)]*)\)',
+                gamut[gamut.index('fn table_geometry'):]).group(1))],
+            'knee': default_knee('default_output_gamut_knee'),
+            'lightness': default_knee('default_gamut_lightness'),
         },
     }
     for k, v in list(res['cmf'].items()) + list(res['illuminants'].items()):

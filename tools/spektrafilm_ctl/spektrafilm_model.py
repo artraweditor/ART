@@ -245,6 +245,16 @@ class NegsData:
         self.bt2020 = {k: numpy.array(v) for k, v in
                        cs['ITU-R BT.2020'].items()}
         self.srgb = {k: numpy.array(v) for k, v in cs['sRGB'].items()}
+        self.colourspaces = {n: {k: numpy.array(v) for k, v in c.items()}
+                             for n, c in cs.items()}
+        self._gamut = {}
+
+    def gamut_compressor(self, name):
+        """the output gamut compressor (oklch) for the named colourspace"""
+        g = self._gamut.get(name)
+        if g is None:
+            g = self._gamut[name] = GamutCompress(self, name)
+        return g
 
     # -- profiles
 
@@ -265,20 +275,40 @@ class NegsData:
         s.title = p['info'].get('name', name)
         s.info = p['info']
         s.positive = p['info']['type'] == 'positive'
+        s.bw = p['info'].get('channel_model', 'color') == 'bw'
         s.log_exposure = nan_array(d['log_exposure'])
         s.channel_density = nan_array(d['channel_density'])
         s.base_density = nan_array(d['base_density'])
-        s.sensitivity = numpy.nan_to_num(10.0 ** nan_array(d['log_sensitivity']),
-                                         nan=0.0)
+        log_sens = nan_array(d['log_sensitivity'])
         m = d['density_curves_model']
         assert m['model_type'] in ('cdfs', 'norm_cdfs'), m['model_type']
         s.model = {k: nan_array(m[k]) for k in ('centers', 'amplitudes',
                                                  'sigmas')}
-        assert s.model['centers'].shape == (3, 3), name
+        if s.bw:
+            # profile.rs: resolve_for_render. Pick one entry of the
+            # development-time family (the default one), then broadcast
+            # the single channel onto the 3-channel layout: identical
+            # sensitivities and curves, and a dye density of [dye, 0, 0], so
+            # that every spectral sum sees the single channel once
+            idx = development_time_index(d.get('development_time') or [],
+                                         d.get('default_development_time'))
+            s.development_time = (d.get('development_time') or [None])[
+                min(idx, len(d.get('development_time') or [None]) - 1)]
+            if s.base_density.ndim == 2:
+                s.base_density = s.base_density[
+                    :, min(idx, s.base_density.shape[1] - 1)]
+            for k, v in s.model.items():
+                row = v[min(idx, len(v) - 1)]
+                s.model[k] = numpy.stack([row] * 3)
+            log_sens = numpy.repeat(log_sens[:, :1], 3, axis=1)
+            cd = numpy.zeros((len(s.channel_density), 3))
+            cd[:, 0] = s.channel_density[:, 0]
+            s.channel_density = cd
+        s.sensitivity = numpy.nan_to_num(10.0 ** log_sens, nan=0.0)
+        assert s.model['centers'].shape[0] == 3, name
         s.reference_illuminant = p['info']['reference_illuminant']
         s.viewing_illuminant = p['info']['viewing_illuminant']
         s.usage = p['info'].get('use', '')
-        s.bw = p['info'].get('channel_model', 'color') == 'bw'
         return s
 
     def dir_gammas(self, stock):
@@ -303,6 +333,13 @@ class NegsData:
             merge((defaults or {}).get('cine', {}).get(branch))
         merge(self.couplers.get(stock.name))
         res.update(merged)
+        if stock.bw:
+            # pipeline.rs: apply_film_specific_params. A single channel: 1x1
+            # self-inhibition, no interlayer terms
+            res['gamma_samelayer_rgb'] = [res['gamma_samelayer_rgb'][0]] * 3
+            for k in ('gamma_interlayer_r_to_gb', 'gamma_interlayer_g_to_rb',
+                      'gamma_interlayer_b_to_rg'):
+                res[k] = [0.0, 0.0]
         return res
 
     def neutral_filters(self, paper, film):
@@ -404,8 +441,9 @@ class NegsData:
                 'input_cctf_decoding': False,
                 'output_cctf_encoding': False,
                 'input_color_space': 'ITU-R BT.2020',
-                'output_color_space': 'ITU-R BT.2020',
-                'output_gamut_compress': {'algorithm': 'off'},
+                # the compression targets the output colourspace
+                'output_color_space': o.output_gamut or 'ITU-R BT.2020',
+                'output_gamut_compress': self.gamut_params(o),
             },
             'settings': {
                 'use_enlarger_lut': False,
@@ -413,6 +451,13 @@ class NegsData:
                 'rgb_to_raw_method': self.method,
             },
         }
+
+    def gamut_params(self, o):
+        if not o.output_gamut:
+            return {'algorithm': 'off'}
+        g = self.k['gamut_compression']
+        return {'algorithm': 'oklch', 'knee': g['knee'],
+                'lightness_compression': g['lightness']}
 
     # -- matrices
 
@@ -462,6 +507,9 @@ class Options:
         'preflash_m_shift': 0.0,
         'output_black_offset': 0.0,
         'auto_ym_shifts': False,
+        # output gamut compression target: None (off), or one of
+        # GAMUT_TARGETS
+        'output_gamut': None,
     }
 
     def __init__(self, opts=None):
@@ -471,8 +519,142 @@ class Options:
 
 
 # ---------------------------------------------------------------------------
+# output gamut compression
+# ---------------------------------------------------------------------------
+
+# the targets offered by the CTL script
+GAMUT_TARGETS = ['sRGB', 'Display P3', 'ITU-R BT.2020']
+
+
+def _mat_vec(m, v):
+    """m @ v for (N, 3) v, summed in the order of negs' mat_vec"""
+    return numpy.stack([m[i][0] * v[:, 0] + m[i][1] * v[:, 1]
+                        + m[i][2] * v[:, 2] for i in range(3)], axis=1)
+
+
+def reinhard_knee(d, threshold, limit, power):
+    """gamut_compression.rs: reinhard_knee"""
+    scale = limit - threshold
+    x = numpy.maximum(d - threshold, 0) / scale
+    y = x / (1.0 + x ** power) ** (1.0 / power)
+    return numpy.where(d > threshold, threshold + scale * y, d)
+
+
+class GamutCompress:
+    """gamut_compression.rs: OutputGamutCompress with the oklch algorithm
+    and negs' default knees, for a fixed output colourspace"""
+
+    def __init__(self, data, name):
+        k = data.k
+        g = k['gamut_compression']
+        ok = k['oklab']
+        self.cs = data.colourspaces[name]
+        self.m1 = numpy.array(ok['xyz_to_lms'])
+        self.m1i = numpy.array(ok['lms_to_xyz'])
+        self.m2 = numpy.array(ok['lms_to_lab'])
+        self.m2i = numpy.array(ok['lab_to_lms'])
+        self.n_l, self.n_h = g['n_l'], g['n_h']
+        self.l_min, self.l_max, self.chroma_upper = g['geometry']
+        self.knee = g['knee']
+        self.lightness = g['lightness']
+        # linear Rec.2020 output <-> linear output in this colourspace,
+        # with the same white (all the targets are D65)
+        bt = data.bt2020['xyz_to_rgb']
+        self.from_bt2020 = self.cs['xyz_to_rgb'] @ numpy.linalg.inv(bt)
+        self.to_bt2020 = bt @ numpy.linalg.inv(self.cs['xyz_to_rgb'])
+        self.n_bisect = g['n_bisect']
+        self.table = self._build_table()
+
+    def h_grid(self, j):
+        return -math.pi + (2.0 * math.pi) * j / self.n_h
+
+    def to_rgb(self, lab):
+        lms_ = _mat_vec(self.m2i, lab)
+        lms = lms_ * lms_ * lms_
+        return _mat_vec(self.cs['xyz_to_rgb'], _mat_vec(self.m1i, lms))
+
+    def from_rgb(self, rgb):
+        lms = _mat_vec(self.m1, _mat_vec(self.cs['rgb_to_xyz'], rgb))
+        return _mat_vec(self.m2, numpy.cbrt(lms))
+
+    def _build_table(self):
+        """build_cmax_table: (n_l, n_h) maximum in-gamut chroma"""
+        i, j = numpy.meshgrid(numpy.arange(self.n_l), numpy.arange(self.n_h),
+                              indexing='ij')
+        l = (self.l_min + (self.l_max - self.l_min) * i.ravel()
+             / (self.n_l - 1))
+        h = self.h_grid(j.ravel())
+        cos_h, sin_h = numpy.cos(h), numpy.sin(h)
+        lo = numpy.zeros_like(l)
+        hi = numpy.full_like(l, self.chroma_upper)
+        for _ in range(self.n_bisect):
+            mid = (lo + hi) * 0.5
+            rgb = self.to_rgb(numpy.stack([l, mid * cos_h, mid * sin_h], 1))
+            ok = numpy.all((rgb >= -1e-6) & (rgb <= 1.0 + 1e-6), axis=1)
+            lo = numpy.where(ok, mid, lo)
+            hi = numpy.where(ok, hi, mid)
+        return lo.reshape(self.n_l, self.n_h)
+
+    def c_max(self, l, h):
+        l = numpy.clip(l, self.l_min, self.l_max)
+        h_step = self.h_grid(1) - self.h_grid(0)
+        h_idx = (h - self.h_grid(0)) / h_step
+        h_floor = numpy.floor(h_idx)
+        h_lo = numpy.mod(h_floor.astype(int), self.n_h)
+        h_hi = (h_lo + 1) % self.n_h
+        h_frac = h_idx - h_floor
+        l_idx = (l - self.l_min) / (self.l_max - self.l_min) * (self.n_l - 1)
+        l_lo = numpy.clip(numpy.floor(l_idx).astype(int), 0, self.n_l - 2)
+        l_hi = l_lo + 1
+        l_frac = l_idx - l_lo
+        t = self.table
+        return (t[l_lo, h_lo] * (1.0 - l_frac) * (1.0 - h_frac)
+                + t[l_lo, h_hi] * (1.0 - l_frac) * h_frac
+                + t[l_hi, h_lo] * l_frac * (1.0 - h_frac)
+                + t[l_hi, h_hi] * l_frac * h_frac)
+
+    def compress(self, rgb):
+        """compress linear RGB in the output colourspace"""
+        lab = self.from_rgb(rgb)
+        l = reinhard_knee(lab[:, 0], *self.lightness)
+        a, b = lab[:, 1], lab[:, 2]
+        c = numpy.hypot(a, b)
+        h = numpy.arctan2(b, a)
+        safe = numpy.maximum(self.c_max(l, h), 1e-9)
+        c_new = reinhard_knee(c / safe, *self.knee) * safe
+        return self.to_rgb(numpy.stack([l, c_new * numpy.cos(h),
+                                        c_new * numpy.sin(h)], 1))
+
+    def compress_bt2020(self, rgb):
+        """compress linear Rec.2020 against this colourspace's gamut"""
+        out = self.compress(rgb @ self.from_bt2020.T)
+        return out @ self.to_bt2020.T
+
+
+# ---------------------------------------------------------------------------
 # reference model
 # ---------------------------------------------------------------------------
+
+def development_time_index(times, requested):
+    """profile.rs: development_time_index"""
+    if len(times) <= 1:
+        return 0
+    if requested is None:
+        return (len(times) - 1) // 2
+    return min(range(len(times)), key=lambda i: abs(times[i] - requested))
+
+
+def morphed_components(centers):
+    """print_morph.rs: speed_layer_indices. The gamma morph scales the
+    fast, mid and slow components: positions 0, n / 2 and n - 1 by
+    ascending center (all of them for 3 components; with 4, the second
+    fastest keeps its center and sigma)"""
+    order = numpy.argsort(centers, kind='stable')
+    n = len(centers)
+    res = numpy.zeros(n, dtype=bool)
+    res[[order[0], order[n // 2], order[n - 1]]] = True
+    return res
+
 
 def eval_curves(stock, gamma):
     """print_morph.rs: morph_density_curves (developer_exhaustion = 0),
@@ -484,8 +666,9 @@ def eval_curves(stock, gamma):
         ctr = m['centers'][c].copy()
         sig = m['sigmas'][c].copy()
         if gamma != 1.0:
-            ctr = ctr / gamma
-            sig = numpy.maximum(sig / gamma, SIGMA_FLOOR)
+            k = morphed_components(m['centers'][c])
+            ctr[k] = ctr[k] / gamma
+            sig[k] = numpy.maximum(sig[k] / gamma, SIGMA_FLOOR)
         for l in range(len(ctr)):
             z = (le - ctr[l]) / sig[l]
             if stock.positive:
@@ -686,7 +869,11 @@ class Model:
     def auto_shifts(self, o):
         """(y, m) print filter shifts that print a mid-grey neutral, solved
         with preflash off and starting from 0, as the ART driver does, with
-        the damped Newton of negs (print_balance.rs: solve_2x2)"""
+        the damped Newton of negs (print_balance.rs: solve_2x2). None on a
+        black and white paper, where the filters change the exposure but
+        not the colour: there is no colour to balance"""
+        if self.stock(o.paper).bw:
+            return 0.0, 0.0
         film, curves, density = self.film_stage(
             o, numpy.full((1, 3), 0.184 * 2.0 ** o.ev), {})
 
@@ -723,6 +910,9 @@ class Model:
             m_shift += am
         out = self.print_scan(o, film, curves, density, y_shift, m_shift,
                               True, stages)
+        if o.output_gamut:
+            out = self.data.gamut_compressor(o.output_gamut).compress_bt2020(
+                out)
         if o.output_black_offset:
             out = out + o.output_black_offset * 2000.0 / 65535.0
         stages['out'] = out

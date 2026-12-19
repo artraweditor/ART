@@ -12,6 +12,8 @@
 // Spatial and stochastic effects (grain, halation, diffusion, blur, the
 // spatial diffusion of DIR couplers, glare) are not simulated. Input and
 // output are linear Rec.2020; the output is display-referred (the print).
+// As in negs, the output can be compressed into the gamut of the colourspace
+// it will be exported to (sRGB by default), instead of being clipped there.
 //
 // For speed, each spectral sum over the 81 wavelengths of the print and of
 // the scan is replaced by NK exponential terms fitted offline by the
@@ -25,23 +27,30 @@
 // and the generator instead. The data tables are in _spektrafilm_data.ctl,
 // generated as well.
 //
-// Data credits: the film and paper profiles, the DIR coupler presets and
-// the neutral print filter database are from spektrafilm by Andrea Volpato,
-// licensed CC BY-SA 4.0; the spectral upsampling
-// LUT is Athanor 2026 beta 2 by Paulo Cunha Martins - Alchemy Color (https://github.com/alchemy-color/athanor),
-// licensed CC BY-SA 4.0.
+// Data credits: the film and paper profiles, the DIR coupler presets and the
+// neutral print filter database are from spektrafilm by Andrea Volpato,
+// licensed CC BY-SA 4.0; the profiles of Fujifilm Neopan 100 Acros II,
+// Ilford Delta 3200 Professional, Ilford FP4 Plus, Ilford HP5 Plus and Kodak
+// T-MAX 100 are adapted by negs from the Fotufilm film profiles by MUAStudio
+// Inc. (https://fotufilm.com), licensed CC BY-SA 4.0; the profiles of Kodak
+// Tri-X 400 and Ilford Multigrade RC Deluxe Grade 2 were prepared from the
+// manufacturers' datasheets by the negs contributors, licensed CC BY-SA 4.0;
+// the spectral upsampling LUT is Athanor 2026 beta 2 by Paulo Cunha Martins
+// - Alchemy Color (https://github.com/alchemy-color/athanor), licensed CC
+// BY-SA 4.0.
 // The algorithm follows negs by Noah Haasis (GPLv3) and spektrafilm (GPLv3).
 //
 // @ART-colorspace: "rec2020"
 // @ART-label: "$CTL_SPEKTRAFILM_LABEL;Spektrafilm"
 // @ART-description: "Film emulation by spectral simulation of the negative, the print and the scan, ported from spektrafilm (as implemented by negs). Spatial effects such as grain and halation are not included."
 // @ART-author: "Alberto Griggio (CTL port); spektrafilm by Andrea Volpato; negs by Noah Haasis"
-// @ART-license: "GPL-3.0-or-later; the spektrafilm data (in _spektrafilm_data.ctl) is licensed CC BY-SA 4.0"
+// @ART-license: "GPL-3.0-or-later; the film data (in _spektrafilm_data.ctl) is licensed CC BY-SA 4.0"
 // @ART-lut: 36
 //
-// @ART-param: ["film", "$CTL_SPEKTRAFILM_FILM_STOCK;Film stock", ["Fujifilm C200", "Fujifilm Pro 400H", "Fujifilm X-Tra 400", "Kodak Ektar 100", "Kodak Gold 200", "Kodak Portra 160", "Kodak Portra 400", "Kodak Portra 800", "Kodak Portra 800 (Push 1)", "Kodak Portra 800 (Push 2)", "Kodak Ultramax 400", "Kodak Verita 200D", "Kodak Vision3 200T", "Kodak Vision3 250D", "Kodak Vision3 500T", "Kodak Vision3 50D", "Fujifilm Provia 100F (Positive)", "Fujifilm Velvia 100 (Positive)", "Kodak Ektachrome 100 (Positive)", "Kodak Kodachrome 64 (Positive)"], 6]
-// @ART-param: ["paper", "$CTL_SPEKTRAFILM_PRINT_PAPER;Print paper", ["Fujifilm Crystal Archive Type II", "Kodak Ektacolor Edge", "Kodak Professional Endura Premier", "Kodak Professional Portra Endura", "Kodak Professional Supra Endura", "Kodak Vision 2383", "Kodak Vision Premier 2393", "$CTL_SPEKTRAFILM_NONE;None"], 2]
+// @ART-param: ["film", "$CTL_SPEKTRAFILM_FILM_STOCK;Film stock", ["Fujifilm C200", "Fujifilm Pro 400H", "Fujifilm X-Tra 400", "Kodak Ektar 100", "Kodak Gold 200", "Kodak Portra 160", "Kodak Portra 400", "Kodak Portra 800", "Kodak Portra 800 (Push 1)", "Kodak Portra 800 (Push 2)", "Kodak Ultramax 400", "Kodak Verita 200D", "Kodak Vision3 200T", "Kodak Vision3 250D", "Kodak Vision3 500T", "Kodak Vision3 50D", "Fujifilm Provia 100F (Positive)", "Fujifilm Velvia 100 (Positive)", "Kodak Ektachrome 100 (Positive)", "Kodak Kodachrome 64 (Positive)", "Fujifilm Neopan 100 Acros II (B&W)", "Ilford Delta 3200 Professional (B&W)", "Ilford FP4 Plus (B&W)", "Ilford HP5 Plus (B&W)", "Kodak Double-X Negative Film 5222 (B&W)", "Kodak T-MAX 100 (B&W)", "Kodak Tri-X 400 (B&W, experimental)", "Kodak Tri-X Reversal Film 7266 (B&W, Positive)"], 6]
+// @ART-param: ["paper", "$CTL_SPEKTRAFILM_PRINT_PAPER;Print paper", ["Fujifilm Crystal Archive Type II", "Kodak Ektacolor Edge", "Kodak Professional Endura Premier", "Kodak Professional Portra Endura", "Kodak Professional Supra Endura", "Kodak Vision 2383", "Kodak Vision Premier 2393", "Ilford Multigrade RC Deluxe Grade 2 (B&W, experimental)", "Kodak Print Film 2302 (B&W)", "$CTL_SPEKTRAFILM_NONE;None"], 2]
 // @ART-param: ["input_gain", "$CTL_SPEKTRAFILM_INPUT_GAIN;Input gain (Ev)", -4.0, 4.0, 0.0, 0.05]
+// @ART-param: ["output_gain", "$CTL_SPEKTRAFILM_OUTPUT_GAIN;Output gain (Ev)", -4.0, 4.0, 0.0, 0.05]
 // @ART-param: ["output_black_offset", "$CTL_SPEKTRAFILM_OUTPUT_BLACK_OFFSET;Output black offset", -1.0, 1.0, 0.0, 0.01]
 // @ART-param: ["camera_expcomp", "$CTL_SPEKTRAFILM_EXPOSURE_COMPENSATION_EV;Exposure compensation (Ev)", -10.0, 10.0, 0.0, 0.1]
 // @ART-param: ["print_exposure", "$CTL_SPEKTRAFILM_PRINT_EXPOSURE;Print exposure", 0.05, 5.0, 1.0, 0.01]
@@ -54,6 +63,7 @@
 // @ART-param: ["preflash_exposure", "$CTL_SPEKTRAFILM_EXPOSURE;Exposure", 0.0, 1.0, 0.0, 0.001, "$CTL_SPEKTRAFILM_PREFLASH;Preflash"]
 // @ART-param: ["preflash_y_shift", "$CTL_SPEKTRAFILM_Y_FILTER;Y filter (yellow/blue)", -20.0, 20.0, 0.0, 0.1, "$CTL_SPEKTRAFILM_PREFLASH;Preflash"]
 // @ART-param: ["preflash_m_shift", "$CTL_SPEKTRAFILM_M_FILTER;M filter (magenta/green)", -20.0, 20.0, 0.0, 0.1, "$CTL_SPEKTRAFILM_PREFLASH;Preflash"]
+// @ART-param: ["output_gamut", "$CTL_SPEKTRAFILM_GAMUT_COMPRESSION;Gamut compression", ["$CTL_SPEKTRAFILM_OFF;Off", "sRGB", "Display P3", "Rec.2020"], 1]
 
 import "_spektrafilm_data";
 
@@ -99,25 +109,31 @@ float sf_norm_cdf(float x)
 }
 
 
-// characteristic curves from the model of a stock (3 channels x 3 layers
-// of normal CDFs: centers, amplitudes, sigmas), with the gamma factor of
-// the curves morph of spektrafilm (print_morph.rs)
-float[256][3] sf_eval_curves(float model[3][9], bool positive, float gamma)
+// characteristic curves from the model of a stock (3 channels x NCOMP
+// components of normal CDFs: centers, amplitudes, sigmas, and whether the
+// gamma morph scales the component), with the gamma factor of the curves
+// morph of spektrafilm (print_morph.rs)
+float[256][3] sf_eval_curves(float model[3][4 * NCOMP], bool positive,
+                             float gamma)
 {
     float res[256][3];
     for (int c = 0; c < 3; c = c + 1) {
-        float ctr[3];
-        float amp[3];
-        float sig[3];
-        for (int l = 0; l < 3; l = l + 1) {
-            ctr[l] = model[c][l] / gamma;
-            amp[l] = model[c][3 + l];
-            sig[l] = sf_max(model[c][6 + l] / gamma, 0.05);
+        float ctr[NCOMP];
+        float amp[NCOMP];
+        float sig[NCOMP];
+        for (int l = 0; l < NCOMP; l = l + 1) {
+            ctr[l] = model[c][l];
+            amp[l] = model[c][NCOMP + l];
+            sig[l] = model[c][2 * NCOMP + l];
+            if (model[c][3 * NCOMP + l] != 0) {
+                ctr[l] = ctr[l] / gamma;
+                sig[l] = sf_max(sig[l] / gamma, 0.05);
+            }
         }
         for (int i = 0; i < NLE; i = i + 1) {
             float le = LE_MIN + i * LE_STEP;
             float d = 0;
-            for (int l = 0; l < 3; l = l + 1) {
+            for (int l = 0; l < NCOMP; l = l + 1) {
                 float z = (le - ctr[l]) / sig[l];
                 if (positive) {
                     z = -z;
@@ -561,6 +577,104 @@ float[2] sf_auto_shifts(int film, int paper, float d[3],
 }
 
 
+// output gamut compression (gamut_compression.rs, oklch): rolls the OkLCh
+// chroma off toward the maximum the target colourspace holds at the same
+// lightness and hue, after a one-sided lightness compression
+float sf_cbrt(float x)
+{
+    if (x < 0) {
+        return -pow(-x, 1.0 / 3.0);
+    }
+    return pow(x, 1.0 / 3.0);
+}
+
+
+float sf_knee(float d, float k[3])
+{
+    if (d > k[0]) {
+        float scale = k[1] - k[0];
+        float x = (d - k[0]) / scale;
+        float y = x / pow(1.0 + pow(x, k[2]), 1.0 / k[2]);
+        return k[0] + scale * y;
+    }
+    return d;
+}
+
+
+// bilinear lookup of the maximum chroma, L clamped, h wrapping
+float sf_cmax(int t, float l, float h)
+{
+    const float pi = 3.14159265358979323846;
+    float ll = sf_min(sf_max(l, GC_LMIN), GC_LMAX);
+    float hi = (h + pi) / (2.0 * pi / GC_NH);
+    float hf = floor(hi);
+    int h0 = hf;
+    h0 = h0 % GC_NH;
+    if (h0 < 0) {
+        h0 = h0 + GC_NH;
+    }
+    int h1 = (h0 + 1) % GC_NH;
+    float ht = hi - hf;
+    float li = (ll - GC_LMIN) / (GC_LMAX - GC_LMIN) * (GC_NL - 1);
+    int l0 = floor(li);
+    if (l0 < 0) {
+        l0 = 0;
+    }
+    if (l0 > GC_NL - 2) {
+        l0 = GC_NL - 2;
+    }
+    float lt = li - l0;
+    int r0 = l0 * GC_NH;
+    int r1 = r0 + GC_NH;
+    return GC_CMAX[t][r0 + h0] * (1 - lt) * (1 - ht)
+        + GC_CMAX[t][r0 + h1] * (1 - lt) * ht
+        + GC_CMAX[t][r1 + h0] * lt * (1 - ht)
+        + GC_CMAX[t][r1 + h1] * lt * ht;
+}
+
+
+float[3] sf_gamut_compress(int t, float rgb[3], float gain, float black)
+{
+    float res[3];
+    for (int i = 0; i < 3; i = i + 1) {
+        res[i] = rgb[i] * gain + black;
+    }
+
+    if (t >= 0) {
+        float lms[3];
+        for (int i = 0; i < 3; i = i + 1) {
+            lms[i] = sf_cbrt(GC_TO_LMS[t][i][0] * res[0]
+                             + GC_TO_LMS[t][i][1] * res[1]
+                             + GC_TO_LMS[t][i][2] * res[2]);
+        }
+        float lab[3];
+        for (int i = 0; i < 3; i = i + 1) {
+            lab[i] = OKLAB_TO_LAB[i][0] * lms[0] + OKLAB_TO_LAB[i][1] * lms[1]
+                + OKLAB_TO_LAB[i][2] * lms[2];
+        }
+        float l = sf_knee(lab[0], GC_LIGHTNESS);
+        float c = hypot(lab[1], lab[2]);
+        float h = atan2(lab[2], lab[1]);
+        float cm = sf_max(sf_cmax(t, l, h), 1e-9);
+        float cn = sf_knee(c / cm, GC_KNEE) * cm;
+        lab[0] = l;
+        lab[1] = cn * cos(h);
+        lab[2] = cn * sin(h);
+        for (int i = 0; i < 3; i = i + 1) {
+            float v = OKLAB_TO_LMS[i][0] * lab[0] + OKLAB_TO_LMS[i][1] * lab[1]
+                + OKLAB_TO_LMS[i][2] * lab[2];
+            lms[i] = v * v * v;
+        }
+        for (int i = 0; i < 3; i = i + 1) {
+            res[i] = GC_FROM_LMS[t][i][0] * lms[0]
+                + GC_FROM_LMS[t][i][1] * lms[1]
+                + GC_FROM_LMS[t][i][2] * lms[2];
+        }
+    }
+    return res;
+}
+
+
 void ART_main(varying float r, varying float g, varying float b,
               output varying float rout,
               output varying float gout,
@@ -569,6 +683,7 @@ void ART_main(varying float r, varying float g, varying float b,
               int paper,
               float input_gain,
               float output_black_offset,
+              int output_gamut,
               float camera_expcomp,
               float print_exposure,
               bool auto_ym_shifts,
@@ -579,7 +694,8 @@ void ART_main(varying float r, varying float g, varying float b,
               float print_gamma,
               float preflash_exposure,
               float preflash_y_shift,
-              float preflash_m_shift)
+              float preflash_m_shift,
+              float output_gain)
 {
     // ---- uniform setup
     const float ev = camera_expcomp;
@@ -656,7 +772,9 @@ void ART_main(varying float r, varying float g, varying float b,
         float neutral[3] = NEUTRAL[pp][film];
         float ys = y_shift;
         float ms = m_shift;
-        if (auto_ym_shifts) {
+        // no auto shifts on a black and white paper: the filters change
+        // the exposure but not the colour, so there is nothing to balance
+        if (auto_ym_shifts && PAPER_BW[pp] == 0) {
             // mid-grey through the film, then solve for a neutral print
             float mg = MIDGRAY * pow(2.0, ev);
             float raw[3] = sf_film_raw(film, mg, mg, mg, M_IN, WHITE_IN);
@@ -721,7 +839,10 @@ void ART_main(varying float r, varying float g, varying float b,
     }
 
     const float black = output_black_offset * 2000.0 / 65535.0;
-    rout = out[0] + black;
-    gout = out[1] + black;
-    bout = out[2] + black;
+    const float output_gain_f = pow(2.0, output_gain);
+    out = sf_gamut_compress(output_gamut - 1, out, output_gain_f, black);
+
+    rout = out[0];
+    gout = out[1];
+    bout = out[2];
 }
