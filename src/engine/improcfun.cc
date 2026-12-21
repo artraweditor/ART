@@ -886,7 +886,7 @@ bool ImProcFunctions::processSteps(int first, int last, Imagefloat *img,
             stop.cur = false;
             stop.stage = int(s.stage);
             if (s.stage == Stage::STAGE_2) {
-                linked_mask_mgr_.init(*params);
+                linked_mask_mgr().init(*params);
             }
         }
         if (stop.prev || (s.honor && stop.cur)) {

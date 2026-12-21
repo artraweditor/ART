@@ -41,9 +41,15 @@ public:
                     bool inverted, array2D<float> *out1, array2D<float> *out2,
                     bool multithread, ProgressListener *plistener);
     bool is_needed(const Glib::ustring &toolname, const Glib::ustring &name);
+    /** Whether the last init() asked for every mask that `pparams` links to,
+     * i.e. whether the masks stored since then are all it needs. */
+    bool covers(const art::engine::ProcParams &pparams) const;
 
 private:
-    std::string key(const Glib::ustring &toolname, const Glib::ustring &name);
+    static std::unordered_set<std::string>
+    needed_keys(const art::engine::ProcParams &pparams);
+    static std::string key(const Glib::ustring &toolname,
+                           const Glib::ustring &name);
     std::unordered_map<std::string, array2D<uint32_t>> masks_;
     std::unordered_set<std::string> needed_;
 };

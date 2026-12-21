@@ -154,6 +154,20 @@ public:
     /** Run steps [first, last).  Returns true if the pipeline must stop. */
     bool processSteps(int first, int last, Imagefloat *img, StopState &stop);
 
+    /**
+     * The store of the masks that tools link to (LinkedMaskManager) holds
+     * images of the size of the one being processed, so every pipeline that
+     * keeps its intermediate images (each StageCache) needs one of its own:
+     * set it here for the duration of its run.  nullptr = the one of this
+     * object.  Returns the previous one.
+     */
+    LinkedMaskManager *setLinkedMaskManager(LinkedMaskManager *m)
+    {
+        auto prev = ext_linked_mask_mgr_;
+        ext_linked_mask_mgr_ = m;
+        return prev;
+    }
+
     void setViewport(int ox, int oy, int fw, int fh);
     void setOutputHistograms(LUTu *histToneCurve, LUTu *histCCurve,
                              LUTu *histLCurve);
@@ -345,7 +359,13 @@ private:
     int progress_step;
     int progress_end;
 
-    LinkedMaskManager linked_mask_mgr_;
+    LinkedMaskManager &linked_mask_mgr()
+    {
+        return ext_linked_mask_mgr_ ? *ext_linked_mask_mgr_
+                                    : own_linked_mask_mgr_;
+    }
+    LinkedMaskManager own_linked_mask_mgr_;
+    LinkedMaskManager *ext_linked_mask_mgr_ = nullptr;
 
     gpu::BufferPool *gpuPool_;
 

@@ -834,23 +834,37 @@ bool mask_postprocess(int width, int height, float scale,
 
 LinkedMaskManager::LinkedMaskManager() {}
 
+std::unordered_set<std::string>
+LinkedMaskManager::needed_keys(const art::engine::ProcParams &pparams)
+{
+    std::unordered_set<std::string> res;
+    for (auto p : pparams.get_maskable()) {
+        for (auto &m : p->get_masks()) {
+            if (m.enabled && m.linkedMask.enabled &&
+                !m.linkedMask.toolname.empty() && !m.linkedMask.name.empty()) {
+                res.insert(key(m.linkedMask.toolname, m.linkedMask.name));
+            }
+        }
+    }
+    return res;
+}
+
+
 void LinkedMaskManager::init(const art::engine::ProcParams &pparams)
 {
     masks_.clear();
-    needed_.clear();
+    needed_ = needed_keys(pparams);
+}
 
-    const auto add = [&](const std::vector<procparams::Mask> &masks) -> void {
-        for (auto &m : masks) {
-            if (m.enabled && m.linkedMask.enabled &&
-                !m.linkedMask.toolname.empty() && !m.linkedMask.name.empty()) {
-                needed_.insert(key(m.linkedMask.toolname, m.linkedMask.name));
-            }
+
+bool LinkedMaskManager::covers(const art::engine::ProcParams &pparams) const
+{
+    for (auto &k : needed_keys(pparams)) {
+        if (needed_.find(k) == needed_.end()) {
+            return false;
         }
-    };
-    auto mp = pparams.get_maskable();
-    for (auto p : mp) {
-        add(p->get_masks());
     }
+    return true;
 }
 
 bool LinkedMaskManager::store_mask(const Glib::ustring &toolname,

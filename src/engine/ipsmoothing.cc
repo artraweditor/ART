@@ -1031,7 +1031,7 @@ bool ImProcFunctions::guidedSmoothing(Imagefloat *rgb)
         }
         std::vector<array2D<float>> mask(n);
         if (!generateMasks(
-                rgb, "smoothing", linked_mask_mgr_, params->smoothing.masks,
+                rgb, "smoothing", linked_mask_mgr(), params->smoothing.masks,
                 offset_x, offset_y, full_width, full_height, scale, multiThread,
                 show_mask_idx, nullptr, &mask,
                 cur_pipeline == Pipeline::NAVIGATOR ? plistener : nullptr)) {

@@ -220,7 +220,7 @@ bool ImProcFunctions::textureBoost(Imagefloat *rgb)
         }
         std::vector<array2D<float>> mask(n);
         if (!generateMasks(
-                rgb, "textureboost", linked_mask_mgr_,
+                rgb, "textureboost", linked_mask_mgr(),
                 params->textureBoost.masks, offset_x, offset_y, full_width,
                 full_height, scale, multiThread, show_mask_idx, &mask, nullptr,
                 cur_pipeline == Pipeline::NAVIGATOR ? plistener : nullptr)) {

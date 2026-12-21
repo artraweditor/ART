@@ -474,7 +474,7 @@ bool ImProcFunctions::localContrast(Imagefloat *rgb)
         }
         std::vector<array2D<float>> mask(n);
         if (!generateMasks(
-                rgb, "localcontrast", linked_mask_mgr_,
+                rgb, "localcontrast", linked_mask_mgr(),
                 params->localContrast.masks, offset_x, offset_y, full_width,
                 full_height, scale, multiThread, show_mask_idx, &mask, nullptr,
                 cur_pipeline == Pipeline::NAVIGATOR ? plistener : nullptr)) {

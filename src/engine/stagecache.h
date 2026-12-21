@@ -93,6 +93,10 @@ private:
     std::vector<bool> valid_;
     procparams::ProcParams last_;
     bool have_last_;
+    // the masks linked to by the tools, as stored by the runs that made the
+    // images in bufs_: the preview and the detail crop each need their own,
+    // as an update resumes after the tools that make them
+    LinkedMaskManager linked_masks_;
     int first_step_;
     int verify_;
 };
