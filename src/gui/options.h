@@ -349,6 +349,9 @@ public:
 
     // Performance options
     Glib::ustring clutsDir;
+    // an additional folder of LUTs, of the program that uses libART (see
+    // ART_options_set_luts_dir); not in the options file
+    Glib::ustring extraLutsDir;
     int rgbDenoiseThreadLimit; // maximum number of threads for the denoising
                                // tool ; 0 = use the maximum available
     int maxInspectorBuffers; // maximum number of buffers (i.e. images) for the

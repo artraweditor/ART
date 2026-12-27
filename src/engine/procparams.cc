@@ -488,6 +488,43 @@ Glib::ustring filenameToUri(const Glib::ustring &fname,
     }
 }
 
+// options.extraLutsDir without trailing separators, "" if it is not set
+std::string getExtraLutsDir()
+{
+    std::string d = Glib::filename_from_utf8(art::gui::options.extraLutsDir);
+    while (!d.empty() && G_IS_DIR_SEPARATOR(d.back())) {
+        d.pop_back();
+    }
+    return d;
+}
+
+const std::string CTLSCRIPTS_PREFIX =
+    G_DIR_SEPARATOR_S "ctlscripts" G_DIR_SEPARATOR_S;
+
+// like filenameToUri, for LUTs: those of options.extraLutsDir are written as if
+// they were in ART's own directories, i.e. the ctlscripts of the user (U) or the
+// film simulation directory (R, see CLUTStore)
+Glib::ustring lutFilenameToUri(const Glib::ustring &fname,
+                               const Glib::ustring &basedir)
+{
+    const std::string extra = getExtraLutsDir();
+    if (!extra.empty() && !basedir.empty()) {
+        try {
+            const std::string fn = Glib::filename_from_utf8(fname);
+            if (fn.compare(0, extra.size() + 1, extra + G_DIR_SEPARATOR_S) ==
+                0) {
+                const std::string rel = fn.substr(extra.size());
+                const bool ctl = rel.compare(0, CTLSCRIPTS_PREFIX.size(),
+                                             CTLSCRIPTS_PREFIX) == 0;
+                return Glib::filename_to_uri(rel, ctl ? "U" : "R");
+            }
+        } catch (Glib::ConvertError &exc) {
+            return fname;
+        }
+    }
+    return filenameToUri(fname, basedir);
+}
+
 Glib::ustring filenameFromUri(const Glib::ustring &uri,
                               const Glib::ustring &basedir)
 {
@@ -528,6 +565,30 @@ Glib::ustring filenameFromUri(const Glib::ustring &uri,
     } catch (Glib::ConvertError &e) {
         return uri;
     }
+}
+
+// like filenameFromUri, for LUTs: a file of options.extraLutsDir comes first
+Glib::ustring lutFilenameFromUri(const Glib::ustring &uri,
+                                 const Glib::ustring &basedir)
+{
+    const std::string extra = getExtraLutsDir();
+    if (!extra.empty()) {
+        gchar *h = nullptr;
+        gchar *fn = g_filename_from_uri(uri.c_str(), &h, nullptr);
+        const std::string host = h ? h : "";
+        const std::string rel = fn ? fn : "";
+        g_free(h);
+        g_free(fn);
+        if (host == "R" ||
+            (host == "U" && rel.compare(0, CTLSCRIPTS_PREFIX.size(),
+                                        CTLSCRIPTS_PREFIX) == 0)) {
+            const std::string f = extra + rel;
+            if (Glib::file_test(f, Glib::FILE_TEST_IS_REGULAR)) {
+                return art::utils::fname_to_utf8(f);
+            }
+        }
+    }
+    return filenameFromUri(uri, basedir);
 }
 
 } // namespace
@@ -3633,7 +3694,8 @@ int ProcParams::save(ProgressListener *pl, bool save_general, KeyFile &keyFile,
         if (RELEVANT_(filmSimulation)) {
             saveToKeyfile("Film Simulation", "Enabled", filmSimulation.enabled,
                           keyFile);
-            auto filename = filenameToUri(filmSimulation.clutFilename, basedir);
+            auto filename =
+                lutFilenameToUri(filmSimulation.clutFilename, basedir);
             saveToKeyfile("Film Simulation", "ClutFilename", filename, keyFile);
             saveToKeyfile("Film Simulation", "Strength",
                           filmSimulation.strength, keyFile);
@@ -3812,7 +3874,7 @@ int ProcParams::save(ProgressListener *pl, bool save_general, KeyFile &keyFile,
                                  keyFile);
                     putToKeyfile(
                         "ColorCorrection", Glib::ustring("LUTFilename_") + n,
-                        filenameToUri(l.lutFilename, basedir), keyFile);
+                        lutFilenameToUri(l.lutFilename, basedir), keyFile);
                     save_lut_params(keyFile, "ColorCorrection",
                                     Glib::ustring("LUTParams_") + n,
                                     l.lut_params);
@@ -5319,7 +5381,7 @@ int ProcParams::load(ProgressListener *pl, bool load_general,
                               filmSimulation.clutFilename);
             if (ppVersion >= 1017) {
                 filmSimulation.clutFilename =
-                    filenameFromUri(filmSimulation.clutFilename, basedir);
+                    lutFilenameFromUri(filmSimulation.clutFilename, basedir);
             }
 
             if (keyFile.has_key("Film Simulation", "Strength")) {
@@ -5752,7 +5814,8 @@ int ProcParams::load(ProgressListener *pl, bool load_general,
                 if (assignFromKeyfile(keyFile, ccgroup,
                                       prefix + "LUTFilename_" + n,
                                       cur.lutFilename)) {
-                    cur.lutFilename = filenameFromUri(cur.lutFilename, basedir);
+                    cur.lutFilename =
+                        lutFilenameFromUri(cur.lutFilename, basedir);
                     found = true;
                     done = false;
                 }

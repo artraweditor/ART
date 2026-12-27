@@ -42,7 +42,7 @@ typedef struct ART_config { /* what an engine keeps of the options */
     int backend;
     char *socket_path; /* remote */
     char *bus_address; /* gui */
-    char *data_dir, *config_dir, *cache_dir, *gpu; /* in-process */
+    char *data_dir, *config_dir, *cache_dir, *gpu, *luts_dir; /* in-process */
     char *cwd;
     int timeout_ms;
     int verbose;

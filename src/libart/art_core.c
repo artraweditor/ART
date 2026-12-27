@@ -160,6 +160,7 @@ static void cfg_free(ART_config *c)
     free(c->config_dir);
     free(c->cache_dir);
     free(c->gpu);
+    free(c->luts_dir);
     free(c->cwd);
     memset(c, 0, sizeof(*c));
 }
@@ -176,13 +177,14 @@ static int cfg_copy(ART_config *dst, const ART_config *src)
 {
     *dst = *src;
     dst->socket_path = dst->bus_address = dst->data_dir = dst->config_dir = dst->cache_dir = NULL;
-    dst->gpu = dst->cwd = NULL;
+    dst->gpu = dst->luts_dir = dst->cwd = NULL;
     if (set_str(&dst->socket_path, src->socket_path) ||
         set_str(&dst->bus_address, src->bus_address) ||
         set_str(&dst->data_dir, src->data_dir) ||
         set_str(&dst->config_dir, src->config_dir) ||
         set_str(&dst->cache_dir, src->cache_dir) ||
-        set_str(&dst->gpu, src->gpu) || set_str(&dst->cwd, src->cwd)) {
+        set_str(&dst->gpu, src->gpu) ||
+        set_str(&dst->luts_dir, src->luts_dir) || set_str(&dst->cwd, src->cwd)) {
         cfg_free(dst);
         return ART_ERR_NOMEM;
     }
@@ -288,6 +290,12 @@ int ART_options_set_gpu(ART_options *o, const char *mode)
 {
     CHECK_OPTS(o);
     return set_str(&o->cfg.gpu, mode);
+}
+
+int ART_options_set_luts_dir(ART_options *o, const char *dir)
+{
+    CHECK_OPTS(o);
+    return set_str(&o->cfg.luts_dir, dir);
 }
 
 int ART_options_set_embed_params(ART_options *o, int on)

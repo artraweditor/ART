@@ -109,6 +109,7 @@ int acquire(const ART_config *cfg, char *err, size_t errsize)
                              msg.c_str());
             return ART_ERR_INIT;
         }
+        options.extraLutsDir = cfg->luts_dir ? cfg->luts_dir : "";
         if (cfg->embed_params >= 0) {
             options.params_out_embed = cfg->embed_params != 0;
         }

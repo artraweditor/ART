@@ -168,6 +168,14 @@ ART_API int ART_options_set_timeout(ART_options *opts, int ms);
  * file. */
 ART_API int ART_options_set_gpu(ART_options *opts, const char *mode);
 
+/* In-process only: an additional folder of LUTs, an absolute path (NULL: none).
+ * In the parameters that are written (sidecars, exported files) its LUTs are
+ * named as if they were in ART's own folders, so that they can be used on
+ * another machine: `file://U/ctlscripts/...` for those in its `ctlscripts`
+ * subfolder, `file://R/...` (relative to the film simulation folder of the
+ * preferences) for the others. When such a name is read, this folder is tried first. */
+ART_API int ART_options_set_luts_dir(ART_options *opts, const char *dir);
+
 /* In-process only: whether the files made by `export` get the processing
  * parameters (the sidecar's content) embedded in their metadata, as ART's
  * "embed the parameters in the metadata of the output" preference; without

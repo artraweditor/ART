@@ -66,6 +66,7 @@ ART_options_free(o);
 | `ART_options_set_cwd(o, dir)` | base of relative paths in commands (default: the current directory at the time of each call) |
 | `ART_options_set_timeout(o, ms)` | remote, gui: give up after `ms` (-1 = never, the default). An in-process command cannot be interrupted |
 | `ART_options_set_gpu(o, mode)` | in-process: `"auto"`, `"off"`, `"force"` or a device name, as `ART_GPU` (default: from ART's options file) |
+| `ART_options_set_luts_dir(o, dir)` | in-process: an additional folder of LUTs, whose files are written in the parameters as if they were in ART's own folders (`file://R/...`, or `file://U/ctlscripts/...`) and are looked up there first (default: none) |
 | `ART_options_set_verbose(o, level)` | in-process: the engine's own diagnostics (a debugging aid), written by the engine to the process's stdout and stderr; the default, 0, prints nothing |
 
 ### Running commands
