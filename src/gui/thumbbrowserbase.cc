@@ -1147,7 +1147,12 @@ bool ThumbBrowserBase::Internal::on_enter_notify_event(GdkEventCrossing *event)
     // reliable (e.g. it can race with other software's mouse hooks). Grab
     // focus as soon as the pointer enters the thumbnail area so that
     // scrolling here works even if the user hasn't clicked in it yet.
-    grab_focus();
+    // Only for actual pointer motion, though: a popup releasing its grab (e.g.
+    // the path completion list on Enter) also produces enter events, and must
+    // not steal the focus from whoever had it.
+    if (event->mode == GDK_CROSSING_NORMAL) {
+        grab_focus();
+    }
 
     return false;
 }
